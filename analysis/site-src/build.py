@@ -83,20 +83,21 @@ footer{color:var(--mut);font-size:.85rem;margin-top:3rem}
 """
 
 
-def page(title, desc, url, body):
+def page(title, desc, url, body, page_url=None):
     t, d = html.escape(title), html.escape(desc)
+    page_url = page_url or url
     return f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t}</title><meta name="description" content="{d}">
 <meta property="og:type" content="article"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{url.rstrip('/')}/card.png">
+<meta property="og:url" content="{page_url}"><meta property="og:site_name" content="Sovereign Web: Factory deliveries"><meta property="og:locale" content="en_GB"><meta property="og:image" content="{url.rstrip('/')}/card.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{t}: conflict of interest stated; opinion awaiting sign-off">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{url.rstrip('/')}/card.png">
 <style>{CSS}</style></head><body><main>
 {body}
-<footer>Made for Factory request F-0035 by cl-1.services.industry-review@dinis, checked by an independent critic. Sources: <a href="sources.html">sources.html</a> and <a href="sources.json">sources.json</a>. Conflict of interest: we sell SG/Send.</footer>
+<footer>Made for Factory request F-0035 by cl-1.services.industry-review@dinis, <a href="https://github.com/SovereignWeb-Site/Site__Delivery__F-0035__Secure-File-Transfer/tree/dev/review">checked by an independent critic</a>. Sources: <a href="sources.html">sources.html</a> and <a href="sources.json">sources.json</a>. Conflict of interest: we sell SG/Send.</footer>
 </main></body></html>
 """
 
@@ -118,7 +119,7 @@ def main(draft, out, url):
         for s in src["sources"])
     sb = (f"<h1>Sources</h1><aside class=\"box\">{html.escape(src['conflict_of_interest'])}</aside>"
           f"<div class=\"tw\"><table><thead><tr><th>Id</th><th>Source</th><th>Read</th><th>Quotes relied on</th></tr></thead><tbody>{rows}</tbody></table></div>")
-    (out / "sources.html").write_text(page("Sources: " + TITLE, DESC, url, sb))
+    (out / "sources.html").write_text(page("Sources: " + TITLE, DESC, url, sb, url.rstrip("/") + "/sources.html"))
     (out / "sources.json").write_text(json.dumps(src, indent=2, ensure_ascii=False))
     (out / "card.html").write_text(f"""<!doctype html><html><head><meta charset="utf-8"><style>
 body{{margin:0;width:1200px;height:630px;background:#0b5d5b;color:#fff;font-family:Georgia,serif;display:flex;flex-direction:column;justify-content:space-between;padding:64px;box-sizing:border-box}}

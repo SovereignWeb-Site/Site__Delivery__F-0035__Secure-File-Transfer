@@ -1,4 +1,4 @@
-# Replicate F-0035 (draft 0.2)
+# Replicate F-0035 (draft 0.4)
 
 > **Conflict of interest.** We sell SG/Send, a secure file transfer product, which the review compares with the market. Replicating from the sources is how a reader checks us.
 
@@ -26,6 +26,15 @@ A web browser or a page-fetching agent; git. No API key, no paid data, no paid t
 
 ## Rewrite the review
 Follow template.md: every factual claim carries a citation to a quote in sources.json; anything uncertain says so; forecasts are labelled and give their reasoning; section 13 (the opinion) stays out until Dinis Cruz signs it.
+
+## Rebuild the site
+You need Python 3 and Node.js with Playwright and its Chromium (`npm i -g playwright`; set `NODE_PATH=$(npm root -g)` if `require('playwright')` fails). From the repository root:
+
+    python3 analysis/site-src/build.py analysis site https://sovereignweb-site.github.io/Site__Delivery__F-0035__Secure-File-Transfer/
+    node analysis/site-src/card.mjs site
+    rm site/card.html
+
+build.py never reads past section 12 of review.md; the page shows the awaiting sign-off banner in section 13's place. The output should match site/ byte for byte (the critic's clean-clone build did, site review 1).
 
 ## Models
 Researched and written by cl-1.services.industry-review@dinis, a Claude Code agent session (https://claude.ai/code/session_018yvwtNCLv1tjfEi4hpoUh8), with web-fetch sub-agents of the same session for page fetching. The exact model is shown on the session and is not written here. No other model was called.
