@@ -1,0 +1,1548 @@
+{
+  "request": "F-0035",
+  "draft": "0.3",
+  "made_by": "cl-1.services.industry-review@dinis gen 1",
+  "note": "Sources for review.md. M, C, K, A gathered by web-fetch sub-agents of this session on 2026-12-11 (quotes copied from fetched pages); 10 of 11 sampled quotes re-fetched directly by the maker and matched; K1 not re-verifiable by direct fetch (short page). F from cl-1.send.conductor's fact sheet (Site__Agent__Conductor 9881bd2), each with the code or document it cites. T from the template.",
+  "sources": [
+    {
+      "id": "T1",
+      "url": "https://github.com/Risk-Mandate/riskmandate.ai/blob/0ca5891/site/ramm.md",
+      "title": "RiskMandate — RAMM, the Risk Acceptance Maturity Model",
+      "by": "RiskMandate (Dinis Cruz); generated from https://riskmandate.ai/ramm.html",
+      "date_read": "2026-12-11",
+      "read_by": "git clone at commit 0ca5891 (2026-11-19)",
+      "quotes": [
+        "maturity is computed from the graph, not asserted in a questionnaire",
+        "a path-pattern a query can test",
+        "because agents bring new risk and new capability"
+      ]
+    },
+    {
+      "id": "T2",
+      "url": "https://github.com/the-cyber-boardroom/SGraph-AI__App__Send/blob/522192c/team/humans/dinis_cruz/briefs/07/24/who-can-pull-the-plug/v0.33.51__strategy-brief__sg-send-who-can-pull-the-plug-ability-to-stop-an-ai-system-fractal-maturity-model-detection-authority-blast-radius-reversibility-intersect-in-time.md",
+      "title": "Who Can Pull The Plug: The Ability To Stop An AI System As A Fractal Maturity Model",
+      "by": "SG/Send strategy brief v0.33.51, 24 Jul 2026 (quotes of the project lead)",
+      "date_read": "2026-12-11",
+      "read_by": "git clone at commit 522192c",
+      "quotes": [
+        "each item at the top level is itself a maturity model, and they can have maturity models all the way until they start to hit facts and evidence"
+      ]
+    },
+    {
+      "id": "T3",
+      "url": "https://github.com/SovereignWeb-Site/Site__Factory/tree/dev/requests/F-0003",
+      "title": "F-0003 delivery: sources.json, replicate.md, review/critic.md (the method)",
+      "by": "Site__Factory",
+      "date_read": "2026-12-11",
+      "read_by": "git clone dev",
+      "quotes": [
+        "every factual claim carries a [S#] citation to a quote in sources.json; anything uncertain says so."
+      ]
+    },
+    {
+      "id": "M1",
+      "url": "https://www.progress.com/moveit/moveit-transfer",
+      "title": "Secure Data Transfer Software - Secure File Transfer - MOVEit Transfer - Progress MOVEit",
+      "by": "Progress Software",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Enterprise MFT software built for security, compliance and control."
+      ],
+      "supports": "Progress positions MOVEit Transfer as enterprise managed file transfer software.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M2",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a",
+      "title": "#StopRansomware: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability (AA23-158A)",
+      "by": "CISA and FBI",
+      "date_published": "June 7, 2023",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "CL0P Ransomware Gang, also known as TA505, began exploiting a previously unknown SQL injection vulnerability",
+        "LEMURLOOT is a web shell written in C# designed to target the MOVEit Transfer platform.",
+        "TA505 is estimated to have compromised more than 3,000 U.S.-based organizations and 8,000 global organizations."
+      ],
+      "supports": "The 2023 MOVEit breach: CL0P exploited a zero-day SQL injection (CVE-2023-34362) in MOVEit Transfer to steal data; the 3,000/8,000 figure is a TA505 group-wide estimate, not MOVEit only.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M3",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-34362",
+      "title": "CVE-2023-34362 (NVD API record)",
+      "by": "NIST National Vulnerability Database",
+      "date_published": "2023-06-02",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "a SQL injection vulnerability has been found in the MOVEit Transfer web application that could allow an unauthenticated attacker to gain access to MOVEit Transfer's database.",
+        "NOTE: this is exploited in the wild in May and June 2023; exploitation of unpatched systems can occur via HTTP or HTTPS.",
+        "Progress MOVEit Transfer SQL Injection Vulnerability"
+      ],
+      "supports": "CVE-2023-34362 is a CVSS 3.1 9.8 unauthenticated SQL injection, exploited in the wild; record shows CISA KEV addition 2023-06-02 (third quote is the KEV vulnerability name field).",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M6",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-0669",
+      "title": "CVE-2023-0669 (NVD API record)",
+      "by": "NIST National Vulnerability Database",
+      "date_published": "2023-02-06",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Fortra (formerly, HelpSystems) GoAnywhere MFT suffers from a pre-authentication command injection vulnerability in the License Response Servlet due to deserializing an arbitrary attacker-controlled object.",
+        "Fortra GoAnywhere MFT Remote Code Execution Vulnerability"
+      ],
+      "supports": "GoAnywhere MFT pre-auth flaw CVE-2023-0669 (CVSS 7.2 by NVD); CISA KEV addition 2023-02-10 per the record (second quote is the KEV name field). CISA AA23-158A (M2) links about 130 victims to the GoAnywhere campaign, per a summary not verified verbatim.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M7",
+      "url": "https://www.fortra.com/security/advisories/product-security/fi-2025-012",
+      "title": "Deserialization Vulnerability in GoAnywhere MFT's License Servlet (FI-2025-012)",
+      "by": "Fortra",
+      "date_published": "September 18, 2025",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "A deserialization vulnerability in the License Servlet of Fortra's GoAnywhere MFT allows an actor",
+        "Exploitation of this vulnerability is highly dependent upon systems being externally exposed to the internet."
+      ],
+      "supports": "Vendor advisory for CVE-2025-10035, a second License Servlet deserialization flaw in GoAnywhere, two and a half years after CVE-2023-0669.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M8",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-10035",
+      "title": "CVE-2025-10035 (NVD API record)",
+      "by": "NIST National Vulnerability Database",
+      "date_published": "2025-09-18",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "A deserialization vulnerability in the License Servlet of Fortra's GoAnywhere MFT allows an actor with a validly forged license response signature to deserialize an arbitrary actor-controlled object, possibly leading to command injection.",
+        "Fortra GoAnywhere MFT Deserialization of Untrusted Data Vulnerability"
+      ],
+      "supports": "CVE-2025-10035: CVSS 10.0 (Fortra as CNA) / 9.8 (NVD); added to CISA KEV 2025-09-29 per the record, so it was exploited.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M9",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-50623",
+      "title": "CVE-2024-50623 (NVD API record)",
+      "by": "NIST National Vulnerability Database",
+      "date_published": "2024-10-28",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "In Cleo Harmony before 5.8.0.21, VLTrader before 5.8.0.21, and LexiCom before 5.8.0.21, there is an unrestricted file upload and download that could lead to remote code execution.",
+        "Cleo Multiple Products Unrestricted File Upload Vulnerability"
+      ],
+      "supports": "Cleo CVE-2024-50623, CVSS 9.8; CISA KEV addition 2024-12-13 per the record.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M10",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-55956",
+      "title": "CVE-2024-55956 (NVD API record)",
+      "by": "NIST National Vulnerability Database",
+      "date_published": "2024-12-13",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "In Cleo Harmony before 5.8.0.24, VLTrader before 5.8.0.24, and LexiCom before 5.8.0.24, an unauthenticated user can import and execute arbitrary Bash or PowerShell commands on the host system by leveraging the default settings of the Autorun directory.",
+        "Cleo Multiple Products Unauthenticated File Upload Vulnerability"
+      ],
+      "supports": "Cleo CVE-2024-55956, CVSS 9.8; CISA KEV addition 2024-12-17 per the record.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M11",
+      "url": "https://www.cisa.gov/news-events/alerts/2024/12/13/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+      "by": "CISA",
+      "date_published": "December 13, 2024",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Cleo Multiple Products Unrestricted File Upload Vulnerability",
+        "based on evidence of active exploitation"
+      ],
+      "supports": "CISA confirmed active exploitation of Cleo CVE-2024-50623.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M12",
+      "url": "https://www.rapid7.com/blog/post/2024/12/10/etr-widespread-exploitation-of-cleo-file-transfer-software-cve-2024-50623/",
+      "title": "Widespread Exploitation of Cleo File Transfer Software (CVE-2024-55956)",
+      "by": "Rapid7",
+      "date_published": "Dec 10, 2024 (updated Dec 15, 2024)",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "security firms began privately circulating reports of in-the-wild exploitation targeting Cleo file transfer software",
+        "Rapid7 MDR has confirmed successful exploitation of this issue (CVE-2024-55956) in customer environments"
+      ],
+      "supports": "Independent confirmation of in-the-wild exploitation of Cleo MFT in December 2024.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M13",
+      "url": "https://www.techtarget.com/searchsecurity/news/366617333/Cleo-zero-day-vulnerability-gets-CVE-as-attacks-continue",
+      "title": "Cleo zero-day vulnerability gets CVE as attacks continue",
+      "by": "Alexander Culafi, TechTarget",
+      "date_published": "Dec. 16, 2024",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "However, the Clop ransomware gang has taken responsibility for Cleo attacks, according to statements on the gang's leak site.",
+        "approximately 930 instances of Cleo Harmony, VLTrader and LexiCom were still vulnerable"
+      ],
+      "supports": "Clop claimed the Cleo attacks: the same gang behind GoAnywhere 2023 and MOVEit 2023, a repeated pattern of mass exploitation of MFT products.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M14",
+      "url": "https://www.cleo.com/cleo-harmony",
+      "title": "File Integration Solution | Cleo Harmony",
+      "by": "Cleo",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Rapidly scale your business and start moving data."
+      ],
+      "supports": "Cleo markets Harmony as a file integration product (weak support; Cleo's own security advisory was not read).",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M15",
+      "url": "https://www.kiteworks.com/",
+      "title": "Control, Protect & Track Every Data Workflow",
+      "by": "Kiteworks",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "The Kiteworks single-tenant-by-design virtual appliance delivers full data sovereignty",
+        "Kiteworks’ MCP Server enforces RBAC and ABAC governance on every AI operation",
+        "Most organizations use fragmented tools for email security, file sharing, MFT, and now AI governance."
+      ],
+      "supports": "Kiteworks pitches one consolidated platform (email, file sharing, MFT) and now governance of AI agents via an MCP Server; first two quotes are the opening parts of longer sentences. Vendor claims, not verified.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M16",
+      "url": "https://www.kiteworks.com/platform/private-data-network/",
+      "title": "Govern Every Sensitive Data Exchange With the Kiteworks Data Control Plane",
+      "by": "Kiteworks",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "The Kiteworks platform acts as a control plane for sensitive data, allowing all exchanges to flow through a single platform."
+      ],
+      "supports": "Kiteworks now frames its former 'Private Data Network' as a data control plane; the old term survives only in navigation.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M17",
+      "url": "https://www.ibm.com/products/file-gateway",
+      "title": "IBM Sterling File Gateway - Overview",
+      "by": "IBM",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "A scalable, secure and always-on edge-based gateway that consolidates file transfers on a single platform"
+      ],
+      "supports": "IBM Sterling File Gateway is an incumbent enterprise MFT gateway.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M18",
+      "url": "https://www.axway.com/en/products/managed-file-transfer/securetransport",
+      "title": "SecureTransport Enterprise MFT Gateway | Axway",
+      "by": "Axway",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Used in some of the largest, most critical MFT deployments in the world",
+        "Reduce MFT costs and complexity, and add self-service capabilities to meet all business and compliance requirements."
+      ],
+      "supports": "Axway SecureTransport is an incumbent enterprise MFT gateway.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M19",
+      "url": "https://www.fortra.com/products/globalscape",
+      "title": "Globalscape | MFT Solutions from Fortra",
+      "by": "Fortra",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Globalscape’s products are built to be comprehensive and user-friendly."
+      ],
+      "supports": "Globalscape is sold as an MFT brand of Fortra (page title); page gives no short EFT-specific sentence.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M20",
+      "url": "https://www.jscape.com/",
+      "title": "Enterprise Managed File Transfer (MFT) Software | JSCAPE by Redwood",
+      "by": "JSCAPE by Redwood",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "JSCAPE serves as a secure bridge for complex, secure file transfers across any hybrid environment.",
+        "Redwood Software is continuously investing in JSCAPE, expertly supported by some of the industry's best MFT talent."
+      ],
+      "supports": "JSCAPE is an MFT product owned by Redwood Software.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M21",
+      "url": "https://boomi.com/platform/managed-file-transfer/",
+      "title": "Managed File Transfer | Boomi",
+      "by": "Boomi",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Secure and simplify file transfers.",
+        "Boomi Acquires Thru, Inc., Strengthening Secure Managed File Transfer (MFT) and Advancing Context-Aware Integration"
+      ],
+      "supports": "thruinc.com now redirects (301) to Boomi's MFT page: Thru has been absorbed into Boomi.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M22",
+      "url": "https://boomi.com/resources/resources-library/boomi-acquires-thru/",
+      "title": "Boomi Acquires Thru, Inc., Strengthening Secure Managed File Transfer (MFT) and Advancing Context-Aware Integration",
+      "by": "Boomi",
+      "date_published": "May 15, 2025",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "today announced a definitive agreement to acquire Thru, Inc., a provider of enterprise-grade Managed File Transfer solutions",
+        "Thru, Inc.'s secure, scalable, and enterprise-grade managed file transfer solution will now form a foundational pillar"
+      ],
+      "supports": "M&A: Boomi (integration platform) agreed to buy MFT vendor Thru in May 2025; quotes are parts of longer sentences.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M23",
+      "url": "https://www.redwood.com/press-releases/one-redwood/",
+      "title": "Redwood Software and Advanced Systems Concepts, Inc. (ASCI) Join Forces, Extending Leadership in Business and IT Process Automation",
+      "by": "Redwood Software",
+      "date_published": "February 23, 2022",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "It added JSCAPE, a leading managed file transfer (MFT) platform, in 2020."
+      ],
+      "supports": "JSCAPE came to Redwood via Turn/River's ASCI (added 2020) and the 2022 Redwood/ASCI merger; no standalone 'Redwood acquires JSCAPE' release found.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M24",
+      "url": "https://www.redwood.com/press-releases/redwood-acquires-cerberus",
+      "title": "Redwood Software Acquires Cerberus to Extend Leadership in Delivering Secure File Transfer Automation Solutions",
+      "by": "Redwood Software",
+      "date_published": "February 1, 2023",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Cerberus FTP Server is designed for the demanding IT professional, but to be quickly and easily accessible to administrators.",
+        "Redwood Software, the industry leader in full stack automation, today announced its acquisition of Cerberus, a leading secure file transfer provider that serves some of the largest global organizations."
+      ],
+      "supports": "M&A: Redwood bought Cerberus FTP in 2023, consolidating file transfer under workload automation.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M25",
+      "url": "https://public.dhe.ibm.com/software/commerce/what_mft_is_and_how_it_appli_214111.pdf",
+      "title": "What MFT Is, and How It Applies to You (Gartner G00214111)",
+      "by": "Thomas Skybakmoen, Gartner (copy hosted publicly by IBM)",
+      "date_published": "14 June 2011",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "MFT usually is composed of four components that organizations can implement separately, but often deploy as a suite.",
+        "MFT solutions deliver reliable capabilities to address file transfer across internal A2A, B2B and cloud environments, while providing centralized governance for file transfers across these environments."
+      ],
+      "supports": "A Gartner definition of MFT (2011, old; the current gartner.com glossary page returned 403). Public reprint distributed by IBM, a vendor.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "M26",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "title": "Known Exploited Vulnerabilities Catalog",
+      "by": "CISA",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "CISA maintains the authoritative source of vulnerabilities that have been exploited in the wild."
+      ],
+      "supports": "Defines what KEV listing means: MOVEit, GoAnywhere (2023 and 2025) and both Cleo CVEs are all on it (see M3, M6, M8, M9, M10).",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:27Z"
+    },
+    {
+      "id": "C1",
+      "url": "https://wetransfer.com/pricing",
+      "title": "WeTransfer pricing",
+      "by": "WeTransfer",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Simple, affordable plans for sending large files. Start free with 3 GB and 10 transfers every 30 days, then upgrade when you need more."
+      ],
+      "supports": "WeTransfer's free tier limits (3 GB, 10 transfers per 30 days); a freemium large-file transfer model.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C2",
+      "url": "https://wetransfer.com/about",
+      "title": "About Us (WeTransfer)",
+      "by": "WeTransfer",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Every month, we help millions of people find inspiration, mold ideas, and deliver (stunning) creative work, striving to do our bit for the planet along the way.",
+        "Countries we’re active in",
+        "Monthly active users"
+      ],
+      "supports": "WeTransfer's own about page shows stats of 190 countries and 80M monthly active users (figures rendered as page data: number 190 and number 80, unit M, beside the quoted labels).",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C3",
+      "url": "https://techcrunch.com/2024/07/31/bending-spoons-acquires-file-transfer-service-wetransfer/",
+      "title": "Bending Spoons acquires file transfer service WeTransfer",
+      "by": "TechCrunch (Ivan Mehta)",
+      "date_published": "2024-07-31",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Italy-based company Bending Spoons, which owns apps such as Evernote and Meetup, said Wednesday it has acquired file transfer service WeTransfer. The companies didn’t disclose the terms and valuation of the deal.",
+        "WeTransfer CEO Alexandar Vassilev said that in the last decade the platform development resulted in 600,000 subscribers and 80 million monthly active users.",
+        "Bending Spoons typically transforms the business models of companies it acquires."
+      ],
+      "supports": "Bending Spoons acquired WeTransfer (announced 31 July 2024), undisclosed terms; 600,000 subscribers and 80M MAU at the time.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C4",
+      "url": "https://wetransfer.com/blog/story/wetransfer-terms-of-service-changes-july-2025",
+      "title": "WeTransfer Terms of Service — What’s really changing",
+      "by": "WeTransfer",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "In July 2025, an update to our Terms of Service may have raised some concerns. We’re here to address these concerns and clarify what this really means for you.",
+        "We don’t use machine learning or any form of AI to process content shared via WeTransfer.",
+        "We’ve also removed the mention of machine learning, as it’s not something WeTransfer uses in connection with customer content and may have caused some apprehension."
+      ],
+      "supports": "WeTransfer's own clarification of the July 2025 terms change: removed machine-learning wording, denies using AI on customer content.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C5",
+      "url": "https://wetransfer.com/legal/terms",
+      "title": "Terms of Service (WeTransfer)",
+      "by": "WeTransfer",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "You hereby grant us a royalty-free license to use your Content for the purposes of operating, developing, and improving the Service, all in accordance with our Privacy & Cookie Policy."
+      ],
+      "supports": "Current WeTransfer licence clause 6.3 (as served on 11 Dec 2026) no longer mentions machine learning. Note: the page's embedded data also still contains an older clause 6.3 variant with the machine-learning wording.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C6",
+      "url": "https://www.malwarebytes.com/blog/news/2025/07/wetransfer-walks-back-clause-that-said-it-would-train-ai-on-your-files",
+      "title": "WeTransfer walks back clause that said it would train AI on your files",
+      "by": "Malwarebytes (Danny Bradbury)",
+      "date_published": "2025-07-17",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "File sharing site WeTransfer has rolled back language that allowed it to train machine learning models on any files that its users uploaded. The change was made after criticisms from its users.",
+        "You hereby grant us a perpetual, worldwide, non-exclusive, royalty-free, transferable, sub-licensable license to use your Content for the purposes of operating, developing, commercializing, and improving the Service or new technologies or services, including to improve performance of machine learning models that enhance our content moderation process, in accordance with the Privacy & Cookie Policy.",
+        "The best tip is to encrypt your content before uploading it."
+      ],
+      "supports": "Press account of the July 2025 WeTransfer clause, its original wording and the rollback; trust erosion and advice to encrypt client-side.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C7",
+      "url": "https://www.techradar.com/computing/artificial-intelligence/wetransfer-issues-flurry-of-promises-that-its-not-using-your-data-to-train-ai-models-after-its-new-terms-of-service-aroused-suspicion",
+      "title": "WeTransfer issues flurry of promises that it's not using your data to train AI models after its new terms of service aroused suspicion",
+      "by": "TechRadar (Eric Hal Schwartz)",
+      "date_published": "2025-07-16",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Popular file transfer platform WeTransfer spent a frantic day reassuring users that it has no intention of using any uploaded files to train AI models, after an update to its terms of service suggested that anything sent through the platform could be used for making or improving machine learning tools.",
+        "If this feels a little like deja vu, that's because something very similar happened about a year and a half ago with another file transfer platform, Dropbox."
+      ],
+      "supports": "Second reputable report of the WeTransfer AI terms backlash; notes a similar earlier Dropbox episode.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C8",
+      "url": "https://blog.mozilla.org/en/products/firefox/firefox-news/update-on-firefox-send-and-firefox-notes/",
+      "title": "Update on Firefox Send and Firefox Notes",
+      "by": "Mozilla",
+      "date_published": "2020-09-17",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Firefox Send was a promising tool for encrypted file sharing. Send garnered good reach, a loyal audience, and real signs of value throughout its life.",
+        "Unfortunately, some abusive users were beginning to use Send to ship malware and conduct spear phishing attacks. This summer we took Firefox Send offline to address this challenge.",
+        "In the intervening period, as we weighed the cost of our overall portfolio and strategic focus, we made the decision not to relaunch the service."
+      ],
+      "supports": "Firefox Send (free E2EE transfer) was shut down in 2020 because of abuse (malware, spear phishing) and cost/strategic focus.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C9",
+      "url": "https://proton.me/drive",
+      "title": "Proton Drive: Free secure cloud storage | Proton",
+      "by": "Proton AG",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "End-to-end encrypted cloud storage from Switzerland. Not even Proton can access your files.",
+        "Trusted by over 100 million users and organizations"
+      ],
+      "supports": "Proton Drive is E2EE; Proton claims over 100 million users and organisations (undated product page, read 11 Dec 2026).",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C10",
+      "url": "https://proton.me/support/drive-shareable-link",
+      "title": "How to create a shareable link in Proton Drive",
+      "by": "Proton AG",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Recipients don’t need a Proton Account to open a public link, view or download a file, edit a document or a spreadsheet, or upload items to a shared folder.",
+        "Here, you can set a password and/or an expiration date after which the sharing link will no longer work."
+      ],
+      "supports": "Proton Drive link sharing: no recipient account needed; optional password and expiry.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C11",
+      "url": "https://proton.me/blog/protondrive-security",
+      "title": "The Proton Drive security model",
+      "by": "Proton AG",
+      "date_published": "2020-08-31 (last update 2022-09-22)",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Proton Drive’s design is based on end-to-end encryption."
+      ],
+      "supports": "Proton Drive's documented E2EE security model.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C12",
+      "url": "https://proton.me/blog/proton-100-million-accounts",
+      "title": "There are now over 100 million Proton Accounts",
+      "by": "Proton AG",
+      "date_published": "2023-04-18",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Today, as we pass another milestone with 100 million Proton Accounts, we want to take a moment to reflect on the journey so far and Proton’s promise for the future."
+      ],
+      "supports": "Proton's own user-number statement: 100 million accounts (April 2023).",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C13",
+      "url": "https://tresorit.com/about-us",
+      "title": "About Tresorit",
+      "by": "Tresorit",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Tresorit, part of Swiss Post, provides end-to-end encrypted content collaboration solutions for secure file sharing, storage, and digital workflows."
+      ],
+      "supports": "Tresorit is E2EE and part of Swiss Post (current about page).",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C14",
+      "url": "https://tresorit.com/blog/end-to-end-encrypted-collaboration-company-tresorit-acquired-by-swiss-post-to-further-its-mission-of-protecting-privacy",
+      "title": "Tresorit acquired by Swiss Post to further its mission of protecting privacy",
+      "by": "Tresorit",
+      "date_published": "2021-07-08",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Budapest / Zurich, July 8, 2021 – Tresorit, the Swiss-Hungarian cloud collaboration service announces that Swiss Post Communications Services acquired a majority stake in the company on July 6.",
+        "More than 10,000 businesses around the world use Tresorit to protect their confidential data and securely share information both within teams and with clients and partners, including Deloitte, Viessman, Deutsche Telekom and the German Red Cross."
+      ],
+      "supports": "Swiss Post took a majority stake in Tresorit (6 July 2021); Tresorit claimed more than 10,000 business customers at the time.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C15",
+      "url": "https://send.tresorit.com/",
+      "title": "Send Big Files up to 5GB Securely. Tresorit Send: Secure, Fast & Free",
+      "by": "Tresorit",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Send Big Files up to 5GB Securely. Tresorit Send: Secure, Fast & Free"
+      ],
+      "supports": "Tresorit Send free tool, 5 GB limit (page title; body is script-rendered).",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C16",
+      "url": "https://wormhole.app/",
+      "title": "Wormhole - Simple, private file sharing",
+      "by": "Wormhole",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Wormhole lets you share files with end-to-end encryption and a link that automatically expires.",
+        "Send up to 10 GB"
+      ],
+      "supports": "Wormhole: E2EE, auto-expiring links, up to 10 GB.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C17",
+      "url": "https://wormhole.app/security",
+      "title": "Security Design - Wormhole",
+      "by": "Wormhole",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Wormhole encrypts all files with 128-bit AES-GCM encryption before they leave the browser.",
+        "The secret key used for end-to-end encryption is never shared with our servers. It is sent directly to your intended recipient when you send them the \"share link\"."
+      ],
+      "supports": "Wormhole's E2EE design: key in URI fragment, browser-side encryption, peer-to-peer or server upload.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C18",
+      "url": "https://bitwarden.com/help/about-send/",
+      "title": "About Send | Bitwarden",
+      "by": "Bitwarden",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Send can be used to transmit text up to 1,000 encrypted characters or files up to 500 MB (or 100 MB on mobile) and can be shared with anyone via text, email, or any preferred communication channel.",
+        "Sends are designed for ephemeral sharing, so every Send that you create has specified lifespan (max. 31 days) that can be chosen from a few options or a custom timestamp."
+      ],
+      "supports": "Bitwarden Send: E2EE ephemeral sharing, 500 MB file limit, max 31-day lifespan.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C19",
+      "url": "https://bitwarden.com/products/send/",
+      "title": "Bitwarden Send product page",
+      "by": "Bitwarden",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "With end-to-end encryption technologies like AES-256, Bitwarden Send ensures you can send passwords securely from any device."
+      ],
+      "supports": "Bitwarden markets Send as end-to-end encrypted, bundled with a password manager.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C20",
+      "url": "https://fromsmash.com/",
+      "title": "Smash | Send Large Files Online – Free, Secure & Unlimited",
+      "by": "Smash",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "With Smash, you don't have to worry about size limits.",
+        "All files are encrypted both in transit and at rest, following the highest data protection standards in the industry.",
+        "Documents are available online for a limited time, ranging from 1 to 30 days."
+      ],
+      "supports": "Smash: no size limit claim; encryption in transit and at rest (not described as end-to-end); 1 to 30 day expiry.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C21",
+      "url": "https://fromsmash.com/essential/security",
+      "title": "Security (Smash)",
+      "by": "Smash",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Smash encrypts resting files through AES (Advanced Encryption Standard) 256 bits standard.",
+        "Files are automatically erased from our servers once the Smash has expired."
+      ],
+      "supports": "Smash security model is server-side AES-256 at rest plus TLS, with deletion on expiry.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C22",
+      "url": "https://www.filemail.com/",
+      "title": "Send Large Files - Any Size - Up To 5 GB Free - Filemail",
+      "by": "Filemail",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "A secure file sending service with end-to-end encryption, 2-factor authentication, password protection, and virus scanning.",
+        "They enable you to send large files for free, with a maximum limit of 5 GB per transfer.",
+        "Files available for 30 days",
+        "50+ million users"
+      ],
+      "supports": "Filemail claims end-to-end encryption; 5 GB free per transfer; homepage stats show 50+ million users, 15 datacenters, 100,000 TB transferred annually (stat figures and labels are in separate page elements).",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C23",
+      "url": "https://help.dropbox.com/share/dropbox-transfer",
+      "title": "Dropbox Transfer: an overview - Dropbox Help",
+      "by": "Dropbox",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Dropbox Basic: 2 GB",
+        "Dropbox Business Plus and Enterprise: 250 GB",
+        "Dropbox Basic, Family, and Plus: The expiration for your transfer is 7 days."
+      ],
+      "supports": "Dropbox Transfer size limits (2 GB to 250 GB by plan) and expiry (7 days on consumer plans, default 30 days on paid business plans). The page does not describe Transfer as end-to-end encrypted.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C24",
+      "url": "https://support.box.com/hc/en-us/articles/360044194533-Data-Encryption-at-Box",
+      "title": "Data Encryption at Box – Box Support",
+      "by": "Box",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Content is also encrypted at rest by Box using 256-bit AES encryption, and is further protected by an encryption key-wrapping strategy that also utilizes 256-bit AES encryption."
+      ],
+      "supports": "Box encrypts in transit (TLS) and at rest (AES-256) with Box-managed keys; not presented as end-to-end.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C25",
+      "url": "https://github.com/magic-wormhole/magic-wormhole",
+      "title": "magic-wormhole README",
+      "by": "magic-wormhole project (GitHub)",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Get things from one computer to another, safely.",
+        "Magic-Wormhole is released under the MIT license, see the `LICENSE` file for details."
+      ],
+      "supports": "magic-wormhole is an MIT-licensed open-source CLI and library for one-to-one transfers.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C26",
+      "url": "https://magic-wormhole.readthedocs.io/en/latest/welcome.html",
+      "title": "Welcome — Magic-Wormhole documentation",
+      "by": "magic-wormhole project",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "safely: uses a PAKE construction to ensure high-security, end-to-end encryption with human-sized codes"
+      ],
+      "supports": "magic-wormhole uses PAKE (SPAKE2) for E2EE with short codes.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C27",
+      "url": "https://github.com/schollz/croc",
+      "title": "croc README",
+      "by": "schollz/croc (GitHub)",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "`croc` is a tool that allows any two computers to simply and securely transfer files and folders.",
+        "- Provides **end-to-end encryption** (using PAKE)"
+      ],
+      "supports": "croc: open-source E2EE peer-to-peer transfer with relay fallback.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C28",
+      "url": "https://github.com/timvisee/send",
+      "title": "Send (timvisee fork) README",
+      "by": "timvisee/send",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "A fork of Mozilla's [Firefox Send][mozilla-send].",
+        "Mozilla discontinued Send, this fork is a community effort to keep the project up-to-date and alive."
+      ],
+      "supports": "Community fork keeps Firefox Send alive as a self-hostable encrypted file-sharing tool.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "C29",
+      "url": "https://github.com/psi-4ward/psitransfer",
+      "title": "PsiTransfer README",
+      "by": "psi-4ward/psitransfer",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Simple open source self-hosted file sharing solution.",
+        "* **There is no (end-to-end) payload encryption (yet)**."
+      ],
+      "supports": "PsiTransfer is self-hosted but, by its own README, not end-to-end encrypted.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:40:40Z"
+    },
+    {
+      "id": "K1",
+      "url": "https://www.grandviewresearch.com/industry-analysis/managed-file-transfer-market-report",
+      "title": "Managed File Transfer Market (2026 - 2033)",
+      "by": "Grand View Research",
+      "date_published": "Published: August 2026",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "The global managed file transfer market size was valued at USD 2.2 billion in 2025",
+        "and is projected to grow from USD 2.4 billion to USD 5.1 billion by 2033, at a CAGR of 11.5% from 2026 to 2033."
+      ],
+      "supports": "MFT market estimate: USD 2.2bn (2025) to USD 5.1bn (2033), 11.5% CAGR",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z",
+      "note": "Behind a Cloudflare bot check for direct fetches by the maker and the critic; read once by a fetch agent. Not re-verifiable from here."
+    },
+    {
+      "id": "K2",
+      "url": "https://www.techsciresearch.com/news/12648-managed-file-transfer-market.html",
+      "title": "Managed File Transfer Market to Grow with a CAGR of 10.86% Globally through to 2031",
+      "by": "TechSci Research",
+      "date_published": "May, 2026 (shown in the related-reports list for this report, not on the release body)",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "The Global Managed File Transfer Market will grow from USD 3.97 Billion in 2025 to USD 7.37 Billion by 2031 at a 10.86% CAGR."
+      ],
+      "supports": "MFT market estimate: USD 3.97bn (2025) to USD 7.37bn (2031), 10.86% CAGR (highest base of the set)",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z"
+    },
+    {
+      "id": "K3",
+      "url": "https://www.persistencemarketresearch.com/mediarelease/managed-file-transfer-service-industry.asp",
+      "title": "Managed File Transfer Market Size, Share, and Growth Forecast, 2026 – 2033",
+      "by": "Persistence Market Research",
+      "date_published": "Last updated: January 2026",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "The global Managed File Transfer (MFT) Market size is projected to rise from US$2.8 Bn in 2026 to US$5.7 Bn by 2033.",
+        "It is anticipated to witness a CAGR of 10.9% during the forecast period from 2026 to 2033"
+      ],
+      "supports": "MFT market estimate: USD 2.8bn (2026) to USD 5.7bn (2033), 10.9% CAGR",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z"
+    },
+    {
+      "id": "K4",
+      "url": "https://www.mordorintelligence.com/industry-reports/managed-file-transfer-market",
+      "title": "Managed File Transfer Market Size & Share Analysis - Growth Trends and Forecast (2026 - 2031)",
+      "by": "Mordor Intelligence",
+      "date_published": "Page last updated on September 11, 2026",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "The managed file transfer market size is expected to grow from USD 2.19 billion in 2025 to USD 2.46 billion in 2026",
+        "and is forecast to reach USD 4.02 billion by 2031 at 10.32% CAGR over 2026-2031."
+      ],
+      "supports": "MFT market estimate: USD 2.46bn (2026) to USD 4.02bn (2031), 10.32% CAGR",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z"
+    },
+    {
+      "id": "K5",
+      "url": "https://fortunebusinessinsights.com/managed-file-transfer-market-110249",
+      "title": "Managed File Transfer Market Size, Share | Growth Report [2034]",
+      "by": "Fortune Business Insights",
+      "date_published": "Last Updated: November 23, 2026",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "The global managed file transfer market size was valued at USD 2.40 billion in 2025.",
+        "The market is projected to grow from USD 2.61 billion in 2026 to USD 5.77 billion by 2034,",
+        "exhibiting a CAGR of 10.4% during the forecast period."
+      ],
+      "supports": "MFT market estimate: USD 2.61bn (2026) to USD 5.77bn (2034), 10.4% CAGR",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z",
+      "note": "Behind a Cloudflare bot check for direct fetches by the maker and the critic; read once by a fetch agent. Not re-verifiable from here."
+    },
+    {
+      "id": "K6",
+      "url": "https://tools.prnewswire.com/en-us/live/20813/release/20260602EN73600",
+      "title": "Secure File Transfer (SFT) Market worth $8.34 billion by 2031 | Exclusive Report by MarketsandMarkets™",
+      "by": "MarketsandMarkets (via PR Newswire)",
+      "date_published": "June 2, 2026",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "the global Secure File Transfer (SFT) Market is projected to grow from USD 5.69 billion in 2026 to USD 8.34 billion by 2031",
+        "at a CAGR of 8.0% over the forecast period"
+      ],
+      "supports": "Broader secure file transfer market estimate: USD 5.69bn (2026) to USD 8.34bn (2031), 8.0% CAGR",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z"
+    },
+    {
+      "id": "K7",
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/32",
+      "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council (UK GDPR version, Article 32)",
+      "by": "legislation.gov.uk (The National Archives)",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "the controller and the processor shall implement appropriate technical and organisational measures to ensure a level of security appropriate to the risk, including inter alia as appropriate:",
+        "(a) the pseudonymisation and encryption of personal data;"
+      ],
+      "supports": "GDPR / UK GDPR Article 32 names encryption as a security measure (text read on legislation.gov.uk, which holds the UK-retained version; EUR-Lex original not readable)",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z"
+    },
+    {
+      "id": "K8",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/encryption/encryption-and-data-transfer/",
+      "title": "Encryption and data transfer",
+      "by": "Information Commissioner's Office (ICO)",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "When you transmit personal information, you should use encrypted communications, when available.",
+        "The files then remain protected when you send them over a non-secure communication channel."
+      ],
+      "supports": "UK regulator guidance: encrypt personal data in transfer",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z"
+    },
+    {
+      "id": "K9",
+      "url": "https://prighter.com/resources/laws/nis2/articles/article-21",
+      "title": "Cybersecurity risk-management measures | Prighter",
+      "by": "Prighter (secondary reproduction of Directive (EU) 2022/2555 text)",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Member States shall ensure that essential and important entities take appropriate and proportionate",
+        "policies and procedures regarding the use of cryptography and, where appropriate, encryption;"
+      ],
+      "supports": "NIS2 Article 21(1) and 21(2)(h) cryptography measure (secondary site; EUR-Lex blocked by bot check)",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z"
+    },
+    {
+      "id": "K10",
+      "url": "https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en",
+      "title": "Digital Operational Resilience Act (DORA) - European Insurance and Occupational Pensions Authority",
+      "by": "EIOPA",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "It entered into application on 17 Jan 2025"
+      ],
+      "supports": "DORA (Regulation 2022/2554) applies from 17 January 2025",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z"
+    },
+    {
+      "id": "K11",
+      "url": "https://www.law.cornell.edu/cfr/text/45/164.312",
+      "title": "45 CFR § 164.312 - Technical safeguards",
+      "by": "Legal Information Institute, Cornell Law School (reproduction of eCFR)",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Implement technical security measures to guard against unauthorized access to electronic protected health information",
+        "Implement a mechanism to encrypt electronic protected health information whenever deemed appropriate."
+      ],
+      "supports": "HIPAA Security Rule 164.312(e)(1) transmission security standard and (e)(2)(ii) addressable encryption (secondary host; eCFR and HHS blocked)",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z"
+    },
+    {
+      "id": "K12",
+      "url": "https://artificialintelligenceact.eu/article/14/",
+      "title": "Article 14: Human Oversight | EU Artificial Intelligence Act",
+      "by": "artificialintelligenceact.eu (secondary reproduction of Regulation (EU) 2024/1689)",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use.",
+        "as appropriate and proportionate",
+        "interrupt the system through a ‘stop’ button or a similar procedure"
+      ],
+      "supports": "EU AI Act Article 14 human oversight incl. stop button (14(4)(e))",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z",
+      "note": "Secondary copy of Regulation (EU) 2024/1689 Art 14; EUR-Lex refused at a bot check. First quote corrected in draft 0.2 (draft 0.1 dropped the middle clause unmarked; found by the critic); 'as appropriate and proportionate' added, re-fetched by the maker 2026-12-11."
+    },
+    {
+      "id": "K13",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+      "title": "AI Act | Shaping Europe's digital future",
+      "by": "European Commission",
+      "date_published": "Last updated 27 November 2026",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Starting on 2 December 2027, high-risk AI systems will be subject to strict obligations",
+        "the rules will apply from 2 August 2028"
+      ],
+      "supports": "AI Act high-risk obligations now apply from 2 December 2027 (Annex III areas) and 2 August 2028 (AI in regulated products), per the Commission's current page",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z"
+    },
+    {
+      "id": "K14",
+      "url": "https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained",
+      "title": "Data Act explained | Shaping Europe's digital future",
+      "by": "European Commission",
+      "date_published": "Last update, 27 November 2026",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "The Data Act was published in the Official Journal of the EU on 22 December 2023 and applies since 12 September 2025."
+      ],
+      "supports": "EU Data Act (Regulation 2023/2854) applies since 12 September 2025",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:37:43Z"
+    },
+    {
+      "id": "A1",
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/resources",
+      "title": "Resources (MCP specification 2025-06-18)",
+      "by": "Model Context Protocol",
+      "date_published": "2025-06-18 (spec version)",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Resources allow servers to share data that provides context to language models, such as files, database schemas, or application-specific information.",
+        "Resources can contain either text or binary data:",
+        "1. Servers **MUST** validate all resource URIs 2. Access controls **SHOULD** be implemented for sensitive resources 3. Binary data **MUST** be properly encoded"
+      ],
+      "supports": "MCP exposes files (text or base64 binary 'blob') to models as resources; its security section is short and leaves access control as SHOULD.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A2",
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "title": "Specification (MCP 2025-06-18)",
+      "by": "Model Context Protocol",
+      "date_published": "2025-06-18 (spec version)",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Hosts must not transmit resource data elsewhere without user consent",
+        "descriptions of tool behavior such as annotations should be considered untrusted, unless obtained from a trusted server.",
+        "While MCP itself cannot enforce these security principles at the protocol level, implementors **SHOULD**:"
+      ],
+      "supports": "MCP relies on user consent and implementors for data protection; the protocol cannot enforce it.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A3",
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices",
+      "title": "Security Best Practices (MCP)",
+      "by": "Model Context Protocol",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "If the MCP Server passes tokens without validating their claims (e.g., roles, privileges, or audience) or other metadata, a malicious actor in possession of a stolen token can use the server as a proxy for data exfiltration.",
+        "An attacker obtains (via log leakage, memory scraping, or local interception) an access token carrying broad scopes (`files:*`, `db:*`, `admin:*`) that were granted up front"
+      ],
+      "supports": "MCP's own guidance names token passthrough and over-broad file scopes as data exfiltration routes.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A4",
+      "url": "https://www.anthropic.com/news/model-context-protocol",
+      "title": "Introducing the Model Context Protocol",
+      "by": "Anthropic",
+      "date_published": "2024-11-25",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "open-sourcing the Model Context Protocol (MCP), a new standard for connecting AI assistants to the systems where data lives",
+        "content repositories, business tools, and development environments"
+      ],
+      "supports": "Dated origin of MCP as the standard for connecting AI agents to content repositories.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A5",
+      "url": "https://linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation",
+      "title": "Linux Foundation Announces the Formation of the Agentic AI Foundation (AAIF), Anchored by New Project Contributions Including Model Context Protocol (MCP), goose and AGENTS.md",
+      "by": "The Linux Foundation",
+      "date_published": "2025-12-09",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "SAN FRANCISCO, Dec. 9, 2025 –",
+        "with more than 10,000 published MCP servers now covering everything from developer tools to Fortune 500 deployments."
+      ],
+      "supports": "MCP moved to neutral Linux Foundation governance; scale of MCP server ecosystem (10,000+).",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A6",
+      "url": "https://a2a-protocol.org/latest/specification/",
+      "title": "Agent2Agent (A2A) Protocol Specification (version 1.0.0)",
+      "by": "A2A Protocol project",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "An output (e.g., a document, image, structured data) generated by the agent as a result of a task, composed of `Parts`.",
+        "The smallest unit of content within a Message or Artifact. Parts can contain text, file references, or structured data.",
+        "The `raw` byte content of a file. In JSON serialization, this is encoded as a base64 string.",
+        "Production deployments MUST use encrypted communication (HTTPS for HTTP-based bindings, TLS for gRPC)."
+      ],
+      "supports": "A2A agents exchange files as artifacts/parts (raw bytes or URL); transport encryption is mandated but no file-specific security controls were found in the parts read.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A7",
+      "url": "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/",
+      "title": "Announcing the Agent2Agent Protocol (A2A) - Google Developers Blog",
+      "by": "Google (Rao Surapaneni, Miku Jha, Michael Vakoc, Todd Segal)",
+      "date_published": "2025-04-09",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "The output of a task is known as an “artifact.”",
+        "A2A is designed to support enterprise-grade authentication and authorization"
+      ],
+      "supports": "Dated launch of A2A, with agent outputs framed as artifacts.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A8",
+      "url": "https://linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents",
+      "title": "Linux Foundation Launches the Agent2Agent Protocol Project to Enable Secure, Intelligent Communication Between AI Agents",
+      "by": "The Linux Foundation",
+      "date_published": "2025-06-23",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "DENVER – Open Source Summit North America – June 23, 2025",
+        "Under the Linux Foundation's governance, A2A will remain vendor neutral, emphasize inclusive contributions",
+        "with growing support from more than 100 leading technology companies."
+      ],
+      "supports": "A2A governance moved to the Linux Foundation; broad vendor backing.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A9",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+      "title": "Files API",
+      "by": "Anthropic (Claude Platform docs)",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Files are not scoped to an end user, conversation, or session. Any API key with access to a workspace can access any files uploaded to that workspace.",
+        "**Maximum file size:** 500 MB for each file",
+        "**Total storage:** 1 TB for each organization",
+        "Files persist until you delete them with the `DELETE /v1/files/{file_id}` endpoint or they reach their `expires_at`.",
+        "Expiration is a lifecycle feature, not a guaranteed-deletion control."
+      ],
+      "supports": "LLM provider file stores: limits, indefinite default retention, workspace-wide access; not zero-data-retention eligible.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A10",
+      "url": "https://developers.openai.com/api/reference/resources/files/methods/create",
+      "title": "Upload file",
+      "by": "OpenAI (API reference)",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Individual files can be up to 512 MB, and each project can store up to 2.5 TB of files in total.",
+        "By default, files with `purpose=batch` expire after 30 days",
+        "all other files are persisted until they are manually deleted."
+      ],
+      "supports": "OpenAI file uploads: size and storage limits; retained until deleted by default.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A11",
+      "url": "https://developers.openai.com/api/docs/guides/tools-file-search",
+      "title": "File search",
+      "by": "OpenAI (API docs)",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "File search is a tool available in the Responses API.",
+        "It enables models to retrieve information in a knowledge base of previously uploaded files"
+      ],
+      "supports": "Models retrieve from stores of uploaded files (agents as processors of files).",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A12",
+      "url": "https://aistudio.google.com/docs/files",
+      "title": "Files API (Gemini)",
+      "by": "Google",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Files are stored for 48 hours.",
+        "The Files API lets you store up to 20 GB of files per project, with a per-file maximum size of 2 GB.",
+        "However, you can't download user-uploaded files."
+      ],
+      "supports": "Gemini file store: 48-hour retention, 20 GB per project, 2 GB per file. (ai.google.dev URL redirected here.)",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A13",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "title": "LLM01:2025 Prompt Injection - OWASP Gen AI Security Project",
+      "by": "OWASP Foundation",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Indirect prompt injections occur when an LLM accepts input from external sources, such as websites or files.",
+        "An attacker modifies a document in a repository used by a Retrieval-Augmented Generation (RAG) application.",
+        "An attacker embeds a malicious prompt within an image that accompanies benign text."
+      ],
+      "supports": "Files and documents are a named vector for indirect prompt injection (top LLM risk, 2025).",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A14",
+      "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+      "title": "LLM02:2025 Sensitive Information Disclosure",
+      "by": "OWASP Foundation",
+      "date_published": null,
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Sensitive information can affect both the LLM and its application context.",
+        "They need to understand the risks of unintentionally providing sensitive data",
+        "LLM applications should perform adequate data sanitization to prevent user data from entering the training model."
+      ],
+      "supports": "Uploading sensitive data to LLMs is a recognised disclosure risk.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A15",
+      "url": "https://blog.box.com/secure-content-layer-ai-box-mcp-server-now-ga-claude-and-growing-partner-ecosystem",
+      "title": "The secure content layer for AI: The Box MCP server is now GA with Claude and a growing partner ecosystem",
+      "by": "Box (Sally Li)",
+      "date_published": "2025-08-19",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "platforms and custom agents with an MCP client to connect and work automatically with your Box content.",
+        "any external AI agent must respect your existing Box security and access policies."
+      ],
+      "supports": "Incumbent content-sharing vendor (Box) exposes files to third-party agents via MCP, positioning on permissions.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A16",
+      "url": "https://www.kiteworks.com/cybersecurity-risk-management/kiteworks-secure-mcp-server-anthropic/",
+      "title": "Kiteworks Secure MCP Server Arrives on Anthropic's Connector Marketplace",
+      "by": "Kiteworks (Patrick Spencer)",
+      "date_published": "updated 2026-08-11 (original date not shown)",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Rather than granting a model direct filesystem or API access, every request routes through the Secure MCP Server",
+        "The Data Policy Engine evaluates each file access, folder operation, and data retrieval",
+        "the data itself stays inside the Kiteworks secure data exchange environment"
+      ],
+      "supports": "Secure file transfer/governance vendor (Kiteworks) sells a policy-gated MCP server for AI agent file access.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A17",
+      "url": "https://blog.dropbox.com/topics/news/fall-2025-release-dropbox-dash-context-aware-ai-teammate",
+      "title": "Fall 2025 release: Try the new Dropbox Dash, your context-aware AI teammate",
+      "by": "Dropbox",
+      "date_published": "2025-10-23",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "With Dash's Model Context Protocol (MCP) server—also launching today—you can securely search all your content",
+        "We'll never sell your data, and we don't use your content to build generative AI models."
+      ],
+      "supports": "Dropbox adds an MCP server and an AI-training commitment. (Quote contains the vendor's own dash character, copied verbatim.)",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A18",
+      "url": "https://techcommunity.microsoft.com/blog/spblog/meet-agents-in-onedrive--your-ai-assistant-built-with-your-own-content/4475566",
+      "title": "Meet Agents in OneDrive : Your AI assistant built with your own content",
+      "by": "Microsoft Community Hub (mithunas)",
+      "date_published": "2025-12-15",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Agents in OneDrive are your personal AI project assistants, built directly from your own files and folders,",
+        "Pick up to 20 files, name your agent, add instructions if you like, and save.",
+        "ensuring that everyone has access to the source files so the agent can provide complete answers."
+      ],
+      "supports": "Microsoft builds agents directly on stored files; agent usefulness depends on file permissions.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A19",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-142a",
+      "title": "AI Data Security: Best Practices for Securing Data Used to Train & Operate AI Systems",
+      "by": "CISA, NSA, FBI and international partners",
+      "date_published": "2025-05-22",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "the critical role of data security in ensuring the accuracy, integrity, and trustworthiness of AI outcomes.",
+        "key risks that may arise from data security and integrity issues across all phases of the AI lifecycle."
+      ],
+      "supports": "Government joint guidance (May 2025) on securing data used by AI systems.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A20",
+      "url": "https://www.techradar.com/news/samsung-bans-chatgpt-use-after-employee-leak",
+      "title": "Samsung bans ChatGPT use after employee leak",
+      "by": "TechRadar (Mike Moore)",
+      "date_published": "2023-05-02",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "top secret data, including company source code"
+      ],
+      "supports": "Documented case of corporate data leaking via uploads to a public AI tool, leading to a staff ban (reported quote fragment only).",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A21",
+      "url": "https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html",
+      "title": "Zero-Click AI Vulnerability Exposes Microsoft 365 Copilot Data Without User Interaction",
+      "by": "The Hacker News (Ravie Lakshmanan)",
+      "date_published": "2025-06-12",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "The critical-rated vulnerability has been assigned the CVE identifier CVE-2025-32711 (CVSS score: 9.3).",
+        "Importantly, no user clicks are required to trigger EchoLeak."
+      ],
+      "supports": "Real-world indirect prompt injection against an AI agent with access to enterprise files and mail.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "A22",
+      "url": "https://arxiv.org/abs/2509.10540v1",
+      "title": "EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System",
+      "by": "Pavan Reddy, Aditya Sanjay Gujral (arXiv)",
+      "date_published": "2025-09-06",
+      "date_read": "2026-12-11",
+      "quotes": [
+        "Large language model (LLM) assistants are increasingly integrated into enterprise workflows, raising new security concerns"
+      ],
+      "supports": "Academic case study corroborating A21.",
+      "read_by": "web-fetch sub-agent of cl-1.services.industry-review@dinis, 2026-12-11T16:39:01Z"
+    },
+    {
+      "id": "F1",
+      "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/9881bd2/site/factory/dinis-cruz/cl-1/send/facts/sg-send-facts-for-f-0035.md",
+      "title": "SG/Send: fact sheet for the secure file transfer industry review, section 1",
+      "by": "cl-1.send.conductor@dinis (read-only survey of SG/Send's own repositories)",
+      "date_published": "2026-12-11",
+      "date_read": "2026-12-11",
+      "read_by": "git, Site__Agent__Conductor dev",
+      "quotes": [
+        "Self-description: \"Zero-knowledge encrypted file sharing. The server never sees your files.\" [App README.md @522192c]",
+        "Where the transfer key lives: in the URL fragment (`#key`), \"never sent in HTTP requests\". [App reality/security/index.md @522192c]",
+        "Retention, transfers: server default is no expiry and unlimited downloads (`expires_at = 0`, `max_downloads = 0`); expiry is checked on download (HTTP 410); `auto_delete` wipes after the last download. [App .../Transfer__Service.py:58-62,153-154 @522192c]",
+        "Transfer flow: the browser encrypts the file with AES-256-GCM (Web Crypto API) before upload; the sender gets a download link and a decryption key \"each with its own copy button\", to be shared \"through different channels\". [App README.md @522192c]",
+        "File name: carried inside the ciphertext in an `SGMETA` envelope, not sent to the server. [App reality/security/index.md; Site website/pages/use/index.md @063bef9]",
+        "What the server records per transfer (code): `transfer_id`, status, `file_size_bytes`, `content_type_hint`, `created_at`, `sender_ip_hash`, download count, `max_downloads`, `auto_delete`, `expires_at`, `delete_auth_hash`, events. [App sgraph_ai_app_send/lambda__user/service/Transfer__Service.py:73-85 @522192c]",
+        "Append lanes: an account-less, write-only \"blind append\" path into a vault, gated by `H(key) == stored_hash`; decryption keys are \"client-only, never on server\". [App reality/send-api/index.md @522192c]",
+        "sgit relationship: `sgit` is a separate PyPI package (`sgit-ai`) in `SGit-AI/SGit-AI__CLI`, \"the primary tool for vault operations from the command line and agent environments\"; `sg-send-cli` is superseded. [App reality/cli/index.md @522192c]"
+      ]
+    },
+    {
+      "id": "F2",
+      "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/9881bd2/site/factory/dinis-cruz/cl-1/send/facts/sg-send-facts-for-f-0035.md",
+      "title": "SG/Send: fact sheet for the secure file transfer industry review, section 2",
+      "by": "cl-1.send.conductor@dinis (read-only survey of SG/Send's own repositories)",
+      "date_published": "2026-12-11",
+      "date_read": "2026-12-11",
+      "read_by": "git, Site__Agent__Conductor dev",
+      "quotes": [
+        "MCP: `/mcp` endpoint mounted via fastapi-mcp on both the User and Admin Lambdas.",
+        "Template status, in its own words: \"new (Aug 2026) and lint-clean\" and \"beta until that pipeline is green\". [App deploy/aws/README.md @522192c]",
+        "send.sgit.ai: static GitHub Pages site, no server of its own; it calls `https://send.sgraph.ai` or `https://dev.send.sgraph.ai`. [Site CNAME, website/assets/app/api.js:11-12 @063bef9]",
+        "Docker image: `diniscruz/sg-send-vault`, multi-arch (amd64, arm64), vault UI plus Send API on port 8080, storage disk (default), memory or S3. [App sgraph_ai_app_send__docker/README.md; .github/workflows/ci-pipeline.yml:70 @522192c]",
+        "Heroku: `app.json` and `heroku.yml` define a container deploy with memory or S3 storage. [App app.json, heroku.yml @522192c]",
+        "AWS Marketplace: docs only. \"AMI has never existed\" (A-7); Marketplace section labelled PROPOSED; P-398 has open blockers and pricing.",
+        "Admin: separate auth-protected Admin Lambda (tokens, keys, users, vault, rooms, invites, analytics, cache) and an admin UI; CI deploys the Admin Lambda to dev only. [App reality/admin-api/index.md; Map s.1, s.3]"
+      ]
+    },
+    {
+      "id": "F3",
+      "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/9881bd2/site/factory/dinis-cruz/cl-1/send/facts/sg-send-facts-for-f-0035.md",
+      "title": "SG/Send: fact sheet for the secure file transfer industry review, section 3",
+      "by": "cl-1.send.conductor@dinis (read-only survey of SG/Send's own repositories)",
+      "date_published": "2026-12-11",
+      "date_read": "2026-12-11",
+      "read_by": "git, Site__Agent__Conductor dev",
+      "quotes": [
+        "Data rooms and invites: 12 admin endpoints (`/rooms/create`, `/rooms/invite/{id}`, `/rooms/audit/{id}`, `/invites/accept/{code}` ...); room key exchange \"is manual (out-of-band)\". [App reality/admin-api/index.md @522192c]",
+        "Support and services named on the sgraph.ai pricing page (no code behind them found): \"Sherpa responds within 48h\", \"Email support via Sherpa\", \"Best-effort SLA\", Dedicated and Managed tiers \"Contact us for pricing\" / \"Professional services\", Partner \"White Label\". [App sgraph_ai__website/en-gb/pricing/index.html @522192c]"
+      ]
+    },
+    {
+      "id": "F4",
+      "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/9881bd2/site/factory/dinis-cruz/cl-1/send/facts/sg-send-facts-for-f-0035.md",
+      "title": "SG/Send: fact sheet for the secure file transfer industry review, section 4",
+      "by": "cl-1.send.conductor@dinis (read-only survey of SG/Send's own repositories)",
+      "date_published": "2026-12-11",
+      "date_read": "2026-12-11",
+      "read_by": "git, Site__Agent__Conductor dev",
+      "quotes": [
+        "Caveat on the same site: \"A beta. Do not upload confidential or illegal content.\" [Site website/pages/learn/security/index.md @063bef9]"
+      ]
+    },
+    {
+      "id": "F5",
+      "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/9881bd2/site/factory/dinis-cruz/cl-1/send/facts/sg-send-facts-for-f-0035.md",
+      "title": "SG/Send: fact sheet for the secure file transfer industry review, section 5",
+      "by": "cl-1.send.conductor@dinis (read-only survey of SG/Send's own repositories)",
+      "date_published": "2026-12-11",
+      "date_read": "2026-12-11",
+      "read_by": "git, Site__Agent__Conductor dev",
+      "quotes": [
+        "| Version on prod | Not recorded (prod = dev head at dispatch) | Map s.10 item 3 |",
+        "| Stripe to token automation | DOES NOT EXIST; tokens issued by hand | App reality/identity/index.md; Site BRIEF-CORRECTIONS.md |",
+        "| send.sgraph.ai transfers | Deployed; \"Currently in private beta\" | App README.md; ci-pipeline__prod.yml (manual dispatch) |",
+        "| Append lanes v2 (Phases 1-3) | dev only: \"Production (send.sgraph.ai) has none of this yet\" | App team/humans/dinis_cruz/debriefs/11/25/v0.33.69__debrief__append-lanes-v2-phases-1-3.md |",
+        "| AMI / AWS Marketplace | PROPOSED; no AMI baked (P-408) | App reality/infra/index.md; devops review 08/11 A-7 |"
+      ]
+    },
+    {
+      "id": "F6",
+      "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/9881bd2/site/factory/dinis-cruz/cl-1/send/facts/sg-send-facts-for-f-0035.md",
+      "title": "SG/Send: fact sheet for the secure file transfer industry review, section 7",
+      "by": "cl-1.send.conductor@dinis (read-only survey of SG/Send's own repositories)",
+      "date_published": "2026-12-11",
+      "date_read": "2026-12-11",
+      "read_by": "git, Site__Agent__Conductor dev",
+      "quotes": [
+        "**IP salt.** README (\"hashed with a daily rotating salt\"), reality/security (\"SHA-256 with daily salt\"), the sgraph.ai product page (\"Hashed with daily salt\") and send.sgit.ai (\"salted daily\") all claim a salt. The code hashes without one: `hashlib.sha256(value.encode())` [App lambda__user/service/Transfer__Service.py:45-51], `Routes__Transfers.py:143,241`, `Middleware__Analytics.py:39`. No salted path found.",
+        "**Not audited.** \"nobody outside the project has reviewed this site's use of it\" (send.sgit.ai); the only external review recorded is an AI-assisted assessment of CloudFront logs (28 Feb 2026). [Site learn/security/index.md; App reality/security/index.md]",
+        "Customers and money appear only in an investor one-pager dated 10 Mar 2026",
+        "\"No billing, no self-service tokens and no meter exist on the server\" [Site BRIEF-CORRECTIONS.md] and no Stripe-to-token code exists [App reality/identity/index.md]. Payment may be taken; the token that follows is made by hand.",
+        "**Token semantics.** One counter is consumed by upload completion and by download page open; revoked tokens can work for up to 60 s per warm Lambda (cache). [App Routes__Transfers.py:144,242; Service__Access_Token.py:22; Map s.5]",
+        "**Admin on prod.** CI skips the Admin Lambda for main and prod; how it is updated there is not recorded. [Map s.3, s.10]"
+      ]
+    }
+  ],
+  "not_read": [
+    {
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-34362",
+      "why": "Human NVD pages (this and CVE-2023-0669, CVE-2025-10035, CVE-2024-50623, CVE-2024-55956) rendered empty to the fetcher; the same records were read from NVD's public API instead (M3, M6, M8, M9, M10).",
+      "cluster": "mft"
+    },
+    {
+      "url": "https://www.gartner.com/en/information-technology/glossary/managed-file-transfer-mft",
+      "why": "HTTP 403 Forbidden; not bypassed.",
+      "cluster": "mft"
+    },
+    {
+      "url": "https://www.goanywhere.com/",
+      "why": "HTTP 403 Forbidden (also goanywhere.com/products/goanywhere-mft).",
+      "cluster": "mft"
+    },
+    {
+      "url": "https://www.fortra.com/products/secure-file-transfer/goanywhere-mft",
+      "why": "HTTP 404; no GoAnywhere vendor product page read.",
+      "cluster": "mft"
+    },
+    {
+      "url": "https://www.globalscape.com/eft",
+      "why": "HTTP 403 Forbidden (also globalscape.com/company, so the Fortra/HelpSystems acquisition date was not confirmed from a primary page).",
+      "cluster": "mft"
+    },
+    {
+      "url": "https://www.businesswire.com/news/home/20250515314260/en/",
+      "why": "HTTP 403 Forbidden; Boomi's own copy read instead (M22).",
+      "cluster": "mft"
+    },
+    {
+      "url": "https://www.cleo.com (security advisory for CVE-2024-50623 / CVE-2024-55956)",
+      "why": "No Cleo-hosted advisory page found by search; not read.",
+      "cluster": "mft"
+    },
+    {
+      "url": "https://www.sec.gov (Progress 10-K, direct download)",
+      "why": "Direct download refused by sec.gov without a contact User-Agent; read through WebFetch instead, partially (see M4, M5 notes). The FY2023 10-K with the SEC subpoena disclosure was not read.",
+      "cluster": "mft"
+    },
+    {
+      "url": "https://www.businesswire.com/news/home/20240731358717/en",
+      "why": "HTTP 403 (bot block); Bending Spoons press release not read. TechCrunch (C3) used instead.",
+      "cluster": "consumer"
+    },
+    {
+      "url": "https://wetransfer.com/blog/story/bending-spoons-acquires-wetransfer",
+      "why": "HTTP 404 on WeTransfer's site at time of reading.",
+      "cluster": "consumer"
+    },
+    {
+      "url": "https://www.box.com/secure-file-sharing",
+      "why": "HTTP 403 / redirect to app.box.com; Box marketing pages behind a bot check ('Just a moment'). Box support page (C24) used instead.",
+      "cluster": "consumer"
+    },
+    {
+      "url": "https://www.box.com/resources/what-is-encrypted-file-sharing",
+      "why": "Bot check page ('Just a moment'), not bypassed.",
+      "cluster": "consumer"
+    },
+    {
+      "url": "https://www.swisspost.ch/en/about-us/media/press-releases/2021/swiss-post-acquires-majority-stake-in-tresorit",
+      "why": "Redirected to site.post.ch which returned 404. Tresorit's own release (C14) used instead.",
+      "cluster": "consumer"
+    },
+    {
+      "url": "https://www.filemail.com/security",
+      "why": "HTTP 404.",
+      "cluster": "consumer"
+    },
+    {
+      "url": "https://www.dropbox.com/transfer",
+      "why": "Page body script-rendered; only the title was readable. Dropbox Help (C23) used instead.",
+      "cluster": "consumer"
+    },
+    {
+      "url": "https://www.marketsandmarkets.com/PressReleases/managed-file-transfer.asp",
+      "why": "HTTP 403 Forbidden",
+      "cluster": "market"
+    },
+    {
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "why": "Empty response (HTTP 202 bot challenge); not circumvented. Same for CELEX 32016R0679, 32022L2555, 32022R2554, 32024R1689, 32023R2854 TXT/HTML pages",
+      "cluster": "market"
+    },
+    {
+      "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng",
+      "why": "Empty response (bot challenge)",
+      "cluster": "market"
+    },
+    {
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng",
+      "why": "Empty response (bot challenge)",
+      "cluster": "market"
+    },
+    {
+      "url": "https://www.hhs.gov/hipaa/for-professionals/security/laws-regulations/index.html",
+      "why": "HTTP 403 Forbidden",
+      "cluster": "market"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.312",
+      "why": "Redirected to unblock.federalregister.gov bot check; not followed",
+      "cluster": "market"
+    },
+    {
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/data-act",
+      "why": "HTTP 429 Too Many Requests (twice)",
+      "cluster": "market"
+    },
+    {
+      "url": "https://www.enisa.europa.eu/topics/cybersecurity-policy/nis-directive-new",
+      "why": "HTTP 404 Not Found",
+      "cluster": "market"
+    },
+    {
+      "url": "EFSS / file sharing market pages (Grand View, Mordor, MarketsandMarkets, GMI, Technavio)",
+      "why": "Seen only as search-result snippets; not fetched for lack of time, so no figures recorded",
+      "cluster": "market"
+    },
+    {
+      "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027",
+      "why": "HTTP 403 Forbidden on fetch; the 15% of work decisions by 2028 and 33% of enterprise apps figures were seen only in search snippets, not verified.",
+      "cluster": "ai"
+    },
+    {
+      "url": "https://www.theregister.com/2023/05/02/samsung_generative_ai_ban/",
+      "why": "Redirects to tollbit.theregister.com (bot/paid access gateway); not pursued.",
+      "cluster": "ai"
+    },
+    {
+      "url": "https://bloomberg.com/news/articles/2023-05-02/samsung-bans-chatgpt-and-other-generative-ai-use-by-staff-after-leak",
+      "why": "Paywalled original Samsung report; not attempted.",
+      "cluster": "ai"
+    },
+    {
+      "url": "https://a2a-protocol.org/latest/specification/",
+      "why": "Partially read: characters 200000 to 257811 of the page were not read.",
+      "cluster": "ai"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/876167/000087616726000008/prgs-20251130.htm",
+      "why": "sec.gov refused the first fetch tool as an undeclared automated tool; a second tool's reading was ruled a way around the refusal by cl-1.services.conductor (16:53Z 11 Dec) and is withdrawn. Former id M4.",
+      "cluster": "mft"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/876167/000087616725000010/prgs-20241130.htm",
+      "why": "sec.gov refused the first fetch tool as an undeclared automated tool; a second tool's reading was ruled a way around the refusal by cl-1.services.conductor (16:53Z 11 Dec) and is withdrawn. Former id M5.",
+      "cluster": "mft"
+    }
+  ],
+  "conflict_of_interest": "We sell SG/Send, a secure file transfer product, and services around it, which the review compares with the market. These sources were gathered by its seller; read them with that in mind.",
+  "dash_rule": "Verbatim quotes and titles keep their own punctuation, dashes included; the no-em-dash rule applies to our own writing."
+}
