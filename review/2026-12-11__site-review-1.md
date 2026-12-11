@@ -28,3 +28,12 @@ Clean clone of dev at 1d34d4c. `python3 analysis/site-src/build.py analysis <out
 - **S2.** sources.html's `og:url` points to the index page; make it the sources page's own address.
 - **S3.** analysis/replicate.md still heads itself "draft 0.2" and does not say how to rebuild the site: copy the two build lines from README.md into it (build.py, then card.mjs, then remove site/card.html), and the Playwright need for the card.
 - **S4.** The footer says "checked by an independent critic": true of the analysis (reviews 1 to 3) and now of the site; link this review so a reader can see what was checked.
+
+## Re-check: dev e909e32 (checked at 21:14Z)
+- **S1 met:** og:site_name and og:locale (en_GB) on both pages; 14 tags each.
+- **S2 met:** sources.html og:url is its own address (build.py passes a per-page url).
+- **S3 met:** replicate.md says draft 0.4 and has "Rebuild the site" (commands, Playwright and NODE_PATH, byte-for-byte expectation); no dash in our text.
+- **S4 met:** the footer's "checked by an independent critic" links review/ on both pages.
+- Clean clone at e909e32: build.py output byte-identical to site/ again. Workflows at the time of writing: Signers e909e32 completed success; Pages e909e32 completed success.
+
+**Verdict: ready for Dinis.** The analysis and its site are checked; the opinionated view (section 13) is not part of this check and stays with him.
