@@ -1,0 +1,289 @@
+{
+  "note": "Data for the site's infographics, drawn as SVG by analysis/site-src/build.py. Every number carries the source id and the exact text it comes from; the build stops if that text is not in the source's quotes in sources.json. Conflict of interest: we sell SG/Send, which these charts include where the review does.",
+  "market": {
+    "title": "Managed file transfer market size: the estimates disagree",
+    "unit": "USD billion",
+    "points": [
+      {
+        "firm": "Grand View Research",
+        "id": "K1",
+        "year": 2025,
+        "value": 2.2,
+        "text": "USD 2.2 billion in 2025"
+      },
+      {
+        "firm": "Mordor Intelligence",
+        "id": "K4",
+        "year": 2025,
+        "value": 2.19,
+        "text": "USD 2.19 billion in 2025"
+      },
+      {
+        "firm": "Fortune Business Insights",
+        "id": "K5",
+        "year": 2025,
+        "value": 2.4,
+        "text": "USD 2.40 billion in 2025"
+      },
+      {
+        "firm": "TechSci Research",
+        "id": "K2",
+        "year": 2025,
+        "value": 3.97,
+        "text": "USD 3.97 Billion in 2025"
+      },
+      {
+        "firm": "Mordor Intelligence",
+        "id": "K4",
+        "year": 2026,
+        "value": 2.46,
+        "text": "USD 2.46 billion in 2026"
+      },
+      {
+        "firm": "Fortune Business Insights",
+        "id": "K5",
+        "year": 2026,
+        "value": 2.61,
+        "text": "USD 2.61 billion in 2026"
+      },
+      {
+        "firm": "Persistence Market Research",
+        "id": "K3",
+        "year": 2026,
+        "value": 2.8,
+        "text": "US$2.8 Bn in 2026"
+      }
+    ],
+    "wider": {
+      "firm": "MarketsandMarkets",
+      "id": "K6",
+      "year": 2026,
+      "value": 5.69,
+      "text": "USD 5.69 billion in 2026",
+      "label": "wider \"secure file transfer\" scope, not comparable"
+    }
+  },
+  "players": {
+    "title": "Who is in the market",
+    "groups": [
+      {
+        "name": "Enterprise managed file transfer",
+        "items": [
+          {
+            "name": "Progress MOVEit Transfer",
+            "id": "M1"
+          },
+          {
+            "name": "Fortra GoAnywhere, Globalscape",
+            "id": "M19"
+          },
+          {
+            "name": "Cleo Harmony",
+            "id": "M14"
+          },
+          {
+            "name": "IBM Sterling File Gateway",
+            "id": "M17"
+          },
+          {
+            "name": "Axway SecureTransport",
+            "id": "M18"
+          },
+          {
+            "name": "Redwood JSCAPE",
+            "id": "M20"
+          },
+          {
+            "name": "Redwood Cerberus FTP",
+            "id": "M24",
+            "event": "acquired 2023",
+            "event_text": "announced its acquisition of Cerberus"
+          },
+          {
+            "name": "Boomi MFT (Thru)",
+            "id": "M22",
+            "event": "agreed 2025",
+            "event_text": "definitive agreement to acquire Thru"
+          },
+          {
+            "name": "Kiteworks",
+            "id": "M15"
+          }
+        ]
+      },
+      {
+        "name": "Link-based and end-to-end services",
+        "items": [
+          {
+            "name": "WeTransfer",
+            "id": "C3",
+            "event": "Bending Spoons 2024",
+            "event_text": "Bending Spoons"
+          },
+          {
+            "name": "Proton Drive",
+            "id": "C9"
+          },
+          {
+            "name": "Tresorit",
+            "id": "C14",
+            "event": "Swiss Post 2021",
+            "event_text": "July 8, 2021"
+          },
+          {
+            "name": "Wormhole",
+            "id": "C16"
+          },
+          {
+            "name": "Bitwarden Send",
+            "id": "C18"
+          },
+          {
+            "name": "Filemail",
+            "id": "C22"
+          },
+          {
+            "name": "Smash",
+            "id": "C20"
+          },
+          {
+            "name": "Dropbox Transfer",
+            "id": "C23"
+          }
+        ]
+      },
+      {
+        "name": "Open source",
+        "items": [
+          {
+            "name": "magic-wormhole",
+            "id": "C25"
+          },
+          {
+            "name": "croc",
+            "id": "C27"
+          },
+          {
+            "name": "Send (community fork)",
+            "id": "C28"
+          }
+        ]
+      },
+      {
+        "name": "Ours (conflict of interest)",
+        "items": [
+          {
+            "name": "SG/Send (private beta)",
+            "id": "F5"
+          }
+        ]
+      }
+    ]
+  },
+  "maturity": {
+    "title": "Maturity model (draft): where the evidence places vendors",
+    "dimensions": [
+      "D1 Who can read it?",
+      "D2 What does a breach yield?",
+      "D3 How long does it live?",
+      "D4 Who may use the content?",
+      "D5 Who sent what to whom?",
+      "D6 Can an agent use it safely?",
+      "D7 Does it fit the estate?",
+      "D8 Can the vendor prove it?"
+    ],
+    "placements": [
+      {
+        "dim": 1,
+        "level": 4,
+        "who": "Wormhole",
+        "confidence": "medium",
+        "id": "C17"
+      },
+      {
+        "dim": 1,
+        "level": 4,
+        "who": "6 others claim|end-to-end",
+        "confidence": "low",
+        "id": "C9"
+      },
+      {
+        "dim": 1,
+        "level": 2,
+        "who": "Smash, Box",
+        "confidence": "low",
+        "id": "C20"
+      },
+      {
+        "dim": 4,
+        "level": 1,
+        "who": "WeTransfer|July 2025",
+        "confidence": "high",
+        "id": "C6"
+      },
+      {
+        "dim": 4,
+        "level": 2,
+        "who": "WeTransfer now",
+        "confidence": "medium",
+        "id": "C5"
+      },
+      {
+        "dim": 6,
+        "level": 4,
+        "who": "Box, Dropbox,|Kiteworks claim",
+        "confidence": "low",
+        "id": "A15"
+      },
+      {
+        "dim": 1,
+        "level": 4,
+        "who": "SG/Send",
+        "confidence": "medium",
+        "id": "F1",
+        "ours": true
+      },
+      {
+        "dim": 2,
+        "level": 4,
+        "who": "SG/Send",
+        "confidence": "medium",
+        "id": "F1",
+        "ours": true
+      },
+      {
+        "dim": 3,
+        "level": 2,
+        "who": "SG/Send",
+        "confidence": "medium",
+        "id": "F1",
+        "ours": true
+      },
+      {
+        "dim": 6,
+        "level": 2,
+        "who": "SG/Send",
+        "confidence": "medium",
+        "id": "F6",
+        "ours": true
+      },
+      {
+        "dim": 7,
+        "level": 2,
+        "who": "SG/Send",
+        "confidence": "medium",
+        "id": "F2",
+        "ours": true
+      },
+      {
+        "dim": 8,
+        "level": 1,
+        "who": "SG/Send (1 to 2)",
+        "confidence": "low",
+        "id": "F3",
+        "ours": true
+      }
+    ],
+    "not_evidenced": "D2 for MOVEit, GoAnywhere and Cleo today; D5 for all; D7 and D8 for the incumbents."
+  }
+}

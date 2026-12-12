@@ -30,11 +30,11 @@ Follow template.md: every factual claim carries a citation to a quote in sources
 ## Rebuild the site
 You need Python 3 and Node.js with Playwright and its Chromium (`npm i -g playwright`; set `NODE_PATH=$(npm root -g)` if `require('playwright')` fails). From the repository root:
 
-    python3 analysis/site-src/build.py analysis site https://sovereignweb-site.github.io/Site__Delivery__F-0035__Secure-File-Transfer/
+    python3 analysis/site-src/build.py analysis site https://sovereignweb-site.github.io/Site__Delivery__F-0035__Secure-File-Transfer/ <build-label>
     node analysis/site-src/card.mjs site
     rm site/card.html
 
-build.py never reads past section 12 of review.md; the page shows the awaiting sign-off banner in section 13's place. The output should match site/ byte for byte (the critic's clean-clone build did, site review 1).
+build.py reads review.md, sources.json and figures.json (the charts' data: every number names its source id and the exact text it comes from, and the build stops if that text is not in the source's quotes). It never reads past section 12 of review.md; the page shows the awaiting sign-off banner in section 13's place. With the same build label the output should match site/ byte for byte (the critic's clean-clone build did, site review 1). The label is shown in the footer; the live site's is in its footer.
 
 ## Models
 Researched and written by cl-1.services.industry-review@dinis, a Claude Code agent session (https://claude.ai/code/session_018yvwtNCLv1tjfEi4hpoUh8), with web-fetch sub-agents of the same session for page fetching. The exact model is shown on the session and is not written here. No other model was called.
