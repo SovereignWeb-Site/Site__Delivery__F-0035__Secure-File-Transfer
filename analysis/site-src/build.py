@@ -9,7 +9,8 @@ then:
 Design: cl-1.design pass 1 (Site__Agent__Design d7f4863), the shared Factory delivery pattern.
 Rules kept: the conflict-of-interest box on every page; the awaiting sign-off banner; section 13
 (the opinion) is never read from review.md: the contents list marks it "awaiting sign-off" and the
-page shows only its heading and a placeholder line. Infographics are SVG drawn from figures.json;
+page shows only its heading and a placeholder line. Infographics are HTML and CSS drawn from figures.json
+(design pass 2, Site__Agent__Design 84b1a78: they reflow on a phone and each has a table of its numbers);
 every number in them is checked against its source quote, or the build stops.
 """
 import html, json, re, sys
@@ -82,7 +83,7 @@ def md_to_html(md, known, chapter, cited):
         if ln.startswith("#"):
             n = len(ln) - len(ln.lstrip("#"))
             text = ln[n:].strip()
-            out.append(f'<h{n + 1} id="{chapter}-{slug(text)}">{il(text)}</h{n + 1}>'); i += 1; continue
+            out.append(f'<h{n} id="{chapter}-{slug(text)}">{il(text)}</h{n}>'); i += 1; continue
         if ln.startswith(">"):
             buf = []
             while i < len(lines) and lines[i].startswith(">"):
@@ -120,113 +121,83 @@ def check_text(src, sid, text):
         sys.exit(f"figures.json: '{text}' is not in the quotes of {sid}")
 
 
-def fig(fid, title, svg, caption):
-    return (f'<figure class="fig" id="{fid}"><div class="figw" tabindex="0" role="region" aria-label="{E(title)}">'
-            f'{svg}</div><figcaption>{caption}</figcaption></figure>')
+def numbers(head, rows):
+    th = "".join(f'<th scope="col">{E(h)}</th>' for h in head)
+    tr = "".join("<tr>" + "".join((f'<th scope="row">{E(c)}</th>' if k == 0 else f"<td>{E(c)}</td>") for k, c in enumerate(r)) + "</tr>" for r in rows)
+    return (f'<details class="nums"><summary>The numbers</summary><div class="tw" tabindex="0" role="region" aria-label="The numbers">'
+            f'<table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div></details>')
 
 
-def svg_sources(src_list):
+def fig(fid, title, inner, caption, nums):
+    return (f'<figure class="fig" id="{fid}" aria-labelledby="{fid}-t"><p class="figt" id="{fid}-t">{E(title)}</p>'
+            f'{inner}<figcaption>{caption}</figcaption>{nums}</figure>')
+
+
+def chart_sources(src_list):
     groups = [("C", "Consumer and end-to-end services"), ("M", "Managed file transfer"), ("A", "AI and agentic flows"),
               ("K", "Market size and regulation"), ("F", "SG/Send's own records"), ("T", "Template")]
     counts = [(n, sum(1 for s in src_list if s["id"][0] == p)) for p, n in groups]
-    total = sum(c for _, c in counts)
-    mx = max(c for _, c in counts)
-    W, row, left = 800, 44, 300
-    h = 40 + row * len(counts)
-    parts = [f'<svg viewBox="0 0 {W} {h}" width="{W}" height="{h}" role="img" aria-labelledby="sv1t sv1d" class="chart">',
-             f'<title id="sv1t">The evidence base: {total} sources by kind</title>',
-             '<desc id="sv1d">' + E("; ".join(f"{n}: {c}" for n, c in counts)) + "</desc>"]
-    for k, (n, c) in enumerate(counts):
-        y = 20 + k * row
-        w = (W - left - 70) * c / mx
-        ours = " ours" if n.startswith("SG") else ""
-        parts.append(f'<text x="{left - 12}" y="{y + 24}" text-anchor="end" class="lab">{E(n)}</text>')
-        parts.append(f'<rect x="{left}" y="{y + 8}" width="{w:.1f}" height="24" rx="3" class="hbar{ours}"/>')
-        parts.append(f'<text x="{left + w + 8:.1f}" y="{y + 26}" class="num">{c}</text>')
-    parts.append("</svg>")
-    return total, "".join(parts)
+    total, mx = sum(c for _, c in counts), max(c for _, c in counts)
+    rows = "".join(f'<li class="row"><span class="rl">{E(n)}</span><span class="track"><span class="hbar{" ours" if n.startswith("SG") else ""}" style="width:{100 * c / mx:.1f}%"></span><span class="val">{c}</span></span></li>'
+                   for n, c in counts)
+    return total, f'<ul class="chart bars">{rows}</ul>', numbers(["Kind", "Sources"], [[n, c] for n, c in counts] + [["Total", total]])
 
 
-def svg_market(m, src):
+def chart_market(m, src):
     pts = sorted(m["points"], key=lambda p: (p["year"], p["value"])) + [m["wider"]]
     for p in pts:
         check_text(src, p["id"], p["text"])
-    W, left, right, top, rh = 1000, 360, 60, 40, 34
-    H = top + rh * len(pts) + 40
     vmax = 6.0
-    x = lambda v: left + (W - left - right) * v / vmax
-    desc = "; ".join(f'{p["firm"]} [{p["id"]}]: {p["value"]} {m["unit"]} for {p["year"]}' + (f' ({p["label"]})' if p.get("label") else "") for p in pts)
-    parts = [f'<svg viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="sv2t sv2d" class="chart">',
-             f'<title id="sv2t">{E(m["title"])}</title>', f'<desc id="sv2d">{E(desc)}</desc>']
-    yb = top + rh * len(pts)
-    for v in range(0, 7):
-        parts.append(f'<line x1="{x(v):.1f}" y1="{top - 10}" x2="{x(v):.1f}" y2="{yb}" class="grid"/>'
-                     f'<text x="{x(v):.1f}" y="{yb + 22}" text-anchor="middle" class="ax">{v}</text>')
-    parts.append(f'<text x="{W - right}" y="{top - 18}" text-anchor="end" class="ax">{E(m["unit"])}</text>')
-    for k, p in enumerate(pts):
-        y = top + k * rh + rh / 2
+    rows = ""
+    for p in pts:
         wider = p is m["wider"]
         label = f'{p["firm"]}, {p["year"]} [{p["id"]}]' + (" (wider scope)" if wider else "")
-        parts.append(f'<text x="{left - 14}" y="{y + 5:.0f}" text-anchor="end" class="small">{E(label)}</text>'
-                     f'<line x1="{x(0):.1f}" y1="{y:.0f}" x2="{x(p["value"]):.1f}" y2="{y:.0f}" class="stem"/>'
-                     f'<circle cx="{x(p["value"]):.1f}" cy="{y:.0f}" r="7" class="dot{" hollow" if wider else ""}"/>'
-                     f'<text x="{x(p["value"]) + 14:.1f}" y="{y + 5:.0f}" class="small strong">{E(p["value"])}</text>')
-    parts.append("</svg>")
-    return "".join(parts)
+        rows += (f'<li class="row"><span class="rl">{E(label)}</span><span class="track dots">'
+                 f'<span class="stem" style="width:{100 * p["value"] / vmax:.1f}%"></span>'
+                 f'<span class="dot{" hollow" if wider else ""}" style="left:{100 * p["value"] / vmax:.1f}%"></span>'
+                 f'<span class="val" style="left:{100 * p["value"] / vmax:.1f}%">{E(p["value"])}</span></span></li>')
+    ticks = "".join(f'<span style="left:{100 * v / vmax:.1f}%">{v}</span>' for v in range(0, 7))
+    inner = f'<ul class="chart dotplot">{rows}<li class="row axis" aria-hidden="true"><span class="rl">{E(m["unit"])}</span><span class="track ticks">{ticks}</span></li></ul>'
+    nums = numbers(["Firm", "Year", m["unit"], "Source", "Text quoted"],
+                   [[p["firm"] + (" (wider scope)" if p is m["wider"] else ""), p["year"], p["value"], p["id"], p["text"]] for p in pts])
+    return inner, nums
 
 
-def svg_players(p, src):
-    W, colw, top, rowh = 1200, 285, 70, 46
-    groups = p["groups"]
-    h = top + rowh * max(len(g["items"]) for g in groups) + 30
-    desc = " ".join(g["name"] + ": " + ", ".join(i["name"] + (f' ({i["event"]})' if i.get("event") else "") for i in g["items"]) + "." for g in groups)
-    parts = [f'<svg viewBox="0 0 {W} {h}" width="{W}" height="{h}" role="img" aria-labelledby="sv3t sv3d" class="chart">',
-             f'<title id="sv3t">{E(p["title"])}</title>', f'<desc id="sv3d">{E(desc)}</desc>']
-    for gi, g in enumerate(groups):
-        gx = 20 + gi * (colw + 10)
+def chart_players(p, src):
+    out, rows = [], []
+    for g in p["groups"]:
         ours = g["name"].startswith("Ours")
-        parts.append(f'<text x="{gx}" y="40" class="lab strong{" oursT" if ours else ""}">{E(g["name"])}</text>')
-        for k, it in enumerate(g["items"]):
+        lis = ""
+        for it in g["items"]:
             if it["id"] not in src:
                 sys.exit(f"figures.json: unknown source {it['id']}")
             if it.get("event_text"):
                 check_text(src, it["id"], it["event_text"])
-            y = top + k * rowh
-            parts.append(f'<rect x="{gx}" y="{y}" width="{colw}" height="{rowh - 8}" rx="6" class="tile{" ourstile" if ours else ""}"/>'
-                         f'<text x="{gx + 12}" y="{y + 24}" class="small">{E(it["name"])}</text>')
-            if it.get("event"):
-                parts.append(f'<text x="{gx + colw - 10}" y="{y + 24}" text-anchor="end" class="ev">{E(it["event"])}</text>')
-    parts.append("</svg>")
-    return "".join(parts)
+            ev = f' <span class="ev">{E(it["event"])}</span>' if it.get("event") else ""
+            lis += f'<li><a class="pl" href="sources.html#{E(it["id"])}">{E(it["name"])}</a>{ev}</li>'
+            rows.append([g["name"], it["name"], it.get("event", ""), it["id"]])
+        out.append(f'<div class="grp{" ours" if ours else ""}"><h4>{E(g["name"])}</h4><ul>{lis}</ul></div>')
+    return f'<div class="players">{"".join(out)}</div>', numbers(["Group", "Vendor or service", "Ownership change", "Source"], rows)
 
 
-def svg_maturity(m, src):
+def chart_maturity(m, src):
     dims = m["dimensions"]
-    W, left, top, cw = 1160, 300, 60, 170
-    lines = {}
+    cells, rows = {}, []
     for p in m["placements"]:
         if p["id"] not in src:
             sys.exit(f"figures.json: unknown source {p['id']}")
-        lines.setdefault((p["dim"], p["level"]), []).extend(
-            ((ln.strip(), p.get("ours", False)) for ln in (p["who"] + " · " + p["confidence"]).split("|")))
-    rhs = [max(58, 16 + 15 * max([len(lines.get((d + 1, lv), [])) for lv in range(1, 6)])) for d in range(len(dims))]
-    ys = [top + sum(rhs[:d]) for d in range(len(dims))]
-    h = top + sum(rhs) + 20
-    desc = "; ".join(f'{dims[p["dim"] - 1]} level {p["level"]}: {p["who"].replace("|", " ")} (confidence {p["confidence"]})' for p in m["placements"])
-    desc += ". Not evidenced: " + m["not_evidenced"]
-    parts = [f'<svg viewBox="0 0 {W} {h}" width="{W}" height="{h}" role="img" aria-labelledby="sv4t sv4d" class="chart">',
-             f'<title id="sv4t">{E(m["title"])}</title>', f'<desc id="sv4d">{E(desc)}</desc>']
-    for lv in range(1, 6):
-        parts.append(f'<text x="{left + (lv - 0.5) * cw:.0f}" y="40" text-anchor="middle" class="lab strong">Level {lv}</text>')
-    for d, name in enumerate(dims):
-        y, rh = ys[d], rhs[d]
-        parts.append(f'<text x="{left - 12}" y="{y + rh / 2 + 5:.0f}" text-anchor="end" class="lab">{E(name)}</text>')
-        for lv in range(5):
-            parts.append(f'<rect x="{left + lv * cw}" y="{y}" width="{cw - 4}" height="{rh - 4}" class="cell"/>')
-            for k, (ln, ours) in enumerate(lines.get((d + 1, lv + 1), [])):
-                parts.append(f'<text x="{left + lv * cw + 8}" y="{y + 15 + k * 15}" class="tiny{" oursT" if ours else ""}">{E(ln)}</text>')
-    parts.append("</svg>")
-    return "".join(parts)
+        who = p["who"].replace("|", " ")
+        cells.setdefault((p["dim"], p["level"]), []).append(
+            f'<span class="{"oursT" if p.get("ours") else ""}">{E(who)} ({E(p["confidence"])})</span>')
+        rows.append([dims[p["dim"] - 1], p["level"], who, p["confidence"], p["id"]])
+    head = '<div class="mh"></div>' + "".join(f'<div class="mh">Level {lv}</div>' for lv in range(1, 6))
+    grid = head + "".join(f'<div class="md">{E(d)}</div>' + "".join(f'<div class="mc">{"".join(cells.get((i + 1, lv), []))}</div>' for lv in range(1, 6))
+                          for i, d in enumerate(dims))
+    lst = "".join(f'<li><strong>{E(d)}</strong> ' + " ".join(f'Level {lv}: {"; ".join(cells[(i + 1, lv)])}.' for lv in range(1, 6) if (i + 1, lv) in cells) + "</li>"
+                  for i, d in enumerate(dims) if any((i + 1, lv) in cells for lv in range(1, 6)))
+    lst += f'<li>Not evidenced: {E(m["not_evidenced"])}</li>'
+    inner = f'<div class="mgrid" aria-hidden="false">{grid}</div><ul class="mlist">{lst}</ul>'
+    return inner, numbers(["Dimension", "Level", "Who", "Confidence", "Source"], rows)
 
 
 # ---------- page ----------
@@ -241,7 +212,8 @@ header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1
 .bar{max-width:68rem;margin:0 auto;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:1rem}
 .bar .id{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{border:1px solid var(--line);background:var(--ban);border-radius:999px;padding:.1rem .7rem;font-size:.85rem;white-space:nowrap}
-nav.sec{max-width:68rem;margin:0 auto;overflow-x:auto;white-space:nowrap;padding:0 16px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.navw{position:relative;max-width:68rem;margin:0 auto}.navw::after{content:"";position:absolute;top:0;right:0;bottom:0;width:3rem;pointer-events:none;background:linear-gradient(90deg,transparent,var(--bg))}@media (min-width:900px){.navw::after{display:none}}
+nav.sec{overflow-x:auto;white-space:nowrap;padding:0 2.5rem 0 16px}
 nav.sec a{display:inline-block;padding:.6rem .6rem;min-height:44px;text-decoration:none;color:var(--fg);font-size:.95rem}
 nav.sec a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 .frame{max-width:68rem;margin:0 auto;padding:0 16px}
@@ -249,8 +221,9 @@ nav.sec a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 .lede{font-size:1.15rem;max-width:42rem;color:var(--mut)}
 .btn{display:inline-block;background:var(--acc);color:var(--onacc);padding:.7rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:600;min-height:44px;margin:.6rem 0 1rem}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem;margin:1rem 0;padding:0;list-style:none}
-.tiles li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem}
+.tiles li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem}
 .tiles b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600}
+@media (max-width:600px){.tiles{grid-template-columns:1fr 1fr}.tiles li{padding:.55rem .7rem;font-size:.92rem}}
 .box{background:var(--box);border-left:4px solid var(--acc);padding:.8rem 1rem;margin:1rem 0;max-width:42rem}
 .banner{background:var(--ban);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:1rem 0;max-width:42rem}
 .toc{border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;margin:1.5rem 0;background:var(--card)}
@@ -258,19 +231,30 @@ nav.sec a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 .prose{min-width:0}.prose>section>h2,.prose h2{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem;font-weight:650}
 .prose p,.prose ul,.prose ol,.prose h3,.prose h4{max-width:42rem}.prose h3,.prose h4{font-weight:650}
 section.part>h2{border-top:2px solid var(--fg)!important}
-@media (min-width:1100px){.layout{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:2.5rem}.toc{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow:auto;align-self:start;font-size:.92rem}}
+.toc.wide{display:none}.toc.narrow summary{padding:.2rem 0}
+@media (min-width:1100px){.layout{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:2.5rem}.toc.wide{display:block;position:sticky;top:110px;max-height:calc(100vh - 130px);overflow:auto;align-self:start;font-size:.92rem}.toc.narrow{display:none}}
 .tw,.figw{overflow-x:auto;max-width:100%}table{border-collapse:collapse;font-size:.92rem;width:100%;min-width:32rem}
 th,td{border:1px solid var(--line);padding:.4rem .55rem;vertical-align:top;text-align:left;overflow-wrap:anywhere}thead th{background:var(--box)}tbody th{font-weight:600}
 .cite{font-size:.78em;text-decoration:none;white-space:nowrap}.cite.long{white-space:normal;overflow-wrap:anywhere}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;overflow-wrap:anywhere}
 details{border:1px solid var(--line);border-radius:6px;padding:.5rem .9rem;margin:1rem 0;max-width:42rem}summary{cursor:pointer;font-weight:600;min-height:32px}
-.fig{margin:1.5rem 0}.fig figcaption{color:var(--mut);font-size:.9rem;margin-top:.4rem;max-width:42rem}
-svg.chart{display:block;max-width:100%;height:auto;font-family:system-ui,sans-serif}
-@media (max-width:700px){svg.chart{max-width:none;width:720px}}
-.chart .lab{fill:var(--fg);font-size:16px}.chart .strong{font-weight:650}.chart .num,.chart .small{fill:var(--fg);font-size:15px}.chart .tiny{fill:var(--fg);font-size:12.5px}
-.chart .ax{fill:var(--mut);font-size:13px}.chart .grid{stroke:var(--line)}.chart .hbar{fill:var(--bar)}.chart .hbar.ours{fill:var(--ours)}
-.chart .dot{fill:var(--bar)}.chart .stem{stroke:var(--line);stroke-width:2}.chart .dot.hollow{fill:none;stroke:var(--bar);stroke-width:3}
-.chart .tile{fill:var(--box);stroke:var(--line)}.chart .ourstile{stroke:var(--ours);stroke-width:2}.chart .ev{fill:var(--mut);font-size:13px}
-.chart .cell{fill:var(--box);stroke:var(--line)}.chart .oursT{fill:var(--ours);font-weight:650}
+.fig{margin:1.5rem 0;max-width:46rem}.figt{font-weight:650;margin:.2rem 0 .6rem}.fig figcaption{color:var(--mut);font-size:.9rem;margin-top:.6rem}
+.nums{margin:.6rem 0}.nums table{min-width:0}
+.chart{list-style:none;margin:0;padding:0}.row{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:.8rem;align-items:center;margin:.35rem 0;font-size:.92rem}
+.rl{text-align:right}.track{position:relative;display:block;height:1.6rem}
+.bars .hbar{display:inline-block;height:1.2rem;margin-top:.2rem;background:var(--bar);border-radius:3px;vertical-align:top}.bars .hbar.ours{background:var(--ours)}
+.bars .val{display:inline-block;margin-left:.4rem;vertical-align:top;line-height:1.6rem}.bars .track{display:flex;align-items:flex-start;padding-right:2.5rem}
+.dots .stem{position:absolute;left:0;top:.75rem;height:2px;background:var(--line)}.dots .dot{position:absolute;top:.35rem;width:.9rem;height:.9rem;margin-left:-.45rem;border-radius:50%;background:var(--bar)}
+.dots .dot.hollow{background:transparent;border:3px solid var(--bar)}.dots .val{position:absolute;top:0;margin-left:.8rem;font-weight:650;line-height:1.6rem}
+.dotplot .track{margin-right:3rem}.ticks{height:1.2rem;border-top:1px solid var(--line);margin-right:3rem}.ticks span{position:absolute;top:.1rem;transform:translateX(-50%);color:var(--mut);font-size:.8rem}.ticks span:first-child{transform:none}
+.axis .rl{color:var(--mut);font-size:.8rem}
+@media (max-width:600px){.row{grid-template-columns:1fr;gap:.1rem;margin:.5rem 0}.rl{text-align:left}}
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}.players h4{margin:.2rem 0 .4rem;font-size:.95rem}
+.players ul{list-style:none;margin:0;padding:0}.players li{border:1px solid var(--line);background:var(--box);border-radius:6px;padding:.35rem .6rem;margin:.3rem 0;font-size:.92rem}
+.players .ev{color:var(--mut);font-size:.82rem;white-space:nowrap}.pl{color:var(--fg);text-decoration:none}.grp.ours h4{color:var(--ours)}.grp.ours li{border:2px solid var(--ours)}
+.mgrid{display:grid;grid-template-columns:11rem repeat(5,minmax(0,1fr));gap:3px;font-size:.8rem}.mh{font-weight:650;text-align:center;padding:.2rem}
+.md{padding:.4rem;font-weight:600}.mc{background:var(--box);border:1px solid var(--line);padding:.35rem;min-height:2.6rem}.mc span{display:block;line-height:1.35}
+.oursT{color:var(--ours);font-weight:650}.mlist{display:none;font-size:.95rem}
+@media (max-width:600px){.mgrid{display:none}.mlist{display:block}}
 footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;color:var(--mut);font-size:.9rem}footer p{margin:.3rem 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
@@ -292,7 +276,7 @@ def page(title, desc, url, page_url, body, current, commit):
 <style>{CSS}</style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar"><span class="id">{E(SHORT)}</span><span class="pill">Awaiting sign-off</span></div>
-<nav class="sec" aria-label="Sections" tabindex="0">{nav}</nav></header>
+<div class="navw"><nav class="sec" aria-label="Sections" tabindex="0">{nav}</nav></div></header>
 <main id="main">
 {body}
 </main>
@@ -316,16 +300,19 @@ def main(draft, out, url, commit="dev"):
     body_md = body_md[body_md.index("\n## 1."):]          # preamble replaced by the hero, boxes and "How to read this"
     chapters = re.split(r"\n(?=## )", body_md.strip())
     cited, toc, chap_html = {}, [], []
-    total, svg1 = svg_sources(srcj["sources"])
+    total, c1, n1 = chart_sources(srcj["sources"])
+    mk_inner, mk_nums = chart_market(figs["market"], src)
+    pl_inner, pl_nums = chart_players(figs["players"], src)
+    mt_inner, mt_nums = chart_maturity(figs["maturity"], src)
+    fig_market = fig("fig-market", figs["market"]["title"], mk_inner,
+                     "Each dot is one firm's estimate as it published it (USD billion), with its source id. The hollow dot is a wider market, not comparable. "
+                     "Three firms put 2025 at USD 2.19 to 2.4 billion and one at USD 3.97 billion; these are vendor-sold estimates, not measurements.", mk_nums)
     extra = {
-        "1": fig("fig-market", figs["market"]["title"], svg_market(figs["market"], src),
-                 "Each dot is one firm's estimate as it published it (USD billion), with its source id. The hollow dot is a wider market, not comparable. "
-                 "Three firms put 2025 at USD 2.19 to 2.4 billion and one at USD 3.97 billion; these are vendor-sold estimates, not measurements."),
-        "3": fig("fig-players", figs["players"]["title"], svg_players(figs["players"], src),
-                 "Vendors and services named in this chapter, in four groups, with ownership changes marked. SG/Send is ours (conflict of interest)."),
-        "8": fig("fig-maturity", figs["maturity"]["title"], svg_maturity(figs["maturity"], src),
+        "3": fig("fig-players", figs["players"]["title"], pl_inner,
+                 "Vendors and services named in this chapter, in four groups, with ownership changes marked; each links to its source. SG/Send is ours (conflict of interest).", pl_nums),
+        "8": fig("fig-maturity", figs["maturity"]["title"], mt_inner,
                  "Where the evidence read places each vendor, with its confidence; SG/Send in our colour, from its own records. "
-                 "Not evidenced: " + E(figs["maturity"]["not_evidenced"]) + " A blank cell is a gap in our reading, not a score."),
+                 "A blank cell is a gap in our reading, not a score.", mt_nums),
     }
     for ch in chapters:
         head = ch.split("\n", 1)[0][3:].strip()
@@ -337,6 +324,10 @@ def main(draft, out, url, commit="dev"):
         if num == "8":  # technical detail folds away: the vendor placements under the model table
             h = re.sub(r"(<p>Where vendors sit.*?</p>\s*<ul>.*?</ul>)",
                        r"<details><summary>Technical details: where vendors sit, with sources</summary>\1</details>", h, count=1, flags=re.S)
+        if num == "1":
+            k = h.index("10 to 11.5%")
+            e = h.index("</li>", k) + 5
+            h = h[:e] + "</ul>" + fig_market + "<ul>" + h[e:]
         chap_html.append(f'<h2 id="{cid}">{E(head)}</h2>\n{h}\n{extra.get(num, "")}')
     toc.append('<li><a href="#ch13">Opinionated view and guidance</a> <span class="wait">(awaiting sign-off)</span></li>')
     chap_html.append('<h2 id="ch13">13. Opinionated view and guidance</h2>\n<p class="banner"><strong>Awaiting sign-off by Dinis Cruz.</strong> This chapter is not shown until he signs it.</p>')
@@ -354,8 +345,8 @@ def main(draft, out, url, commit="dev"):
 <aside class="box">{COI}</aside>
 <p class="banner">{BANNER}</p></div>"""
     result = f"""<div class="frame layout">
-<nav class="toc" aria-label="Contents"><strong>Contents</strong><ol>{"".join(toc)}</ol></nav>
-<div class="prose">
+<nav class="toc wide" aria-label="Contents"><strong>Contents</strong><ol>{"".join(toc)}</ol></nav>
+<div class="prose"><details class="toc narrow"><summary>Contents · 13 chapters</summary><nav aria-label="Contents (folded)"><ol>{"".join(toc)}</ol></nav></details>
 <section id="result"><h2 id="how-to-read">Result: how to read this</h2>
 <p>Each claim carries a small link such as [M25] to the source it rests on, with the date read and the quote relied on; each source links back to the chapters that cite it. Letters group the sources: M managed file transfer, C consumer and end-to-end services, K market size and regulation, A AI and agentic flows, F SG/Send's own records, T the template. <strong>Forecast</strong> marks a forecast; "uncertain" marks a claim we could not confirm.</p>
 {"".join(chap_html)}
@@ -364,7 +355,7 @@ def main(draft, out, url, commit="dev"):
 <p>Factory request F-0035, asked by Dinis Cruz on 11 Dec 2026: a reusable template for an industry review for investors, an example of what a buyer receives, and a first delivery on secure file transfer comparing SG/Send, its options and services with the market, with an opinionated view kept apart for him to sign. The person who prompted the request is not named.</p></section>
 <section class="part" id="how"><h2>How it was made</h2>
 <p>The template came first (<a href="{REPO}/blob/dev/analysis/template.md">template.md</a>). Four fetch agents read public pages only, copying the quotes relied on; pages behind a bot check, login or paywall were not got around and are listed as not read. SG/Send facts came only from its own records, surveyed by the SG/Send cell. The review was written from sources.json alone.</p>
-{fig("fig-sources", "The evidence base", svg1, f"{total} sources by kind, from sources.json. SG/Send's own records in our colour.")}
+{fig("fig-sources", f"The evidence base: {total} sources by kind", c1, "From sources.json. SG/Send's own records in our colour.", n1)}
 <details><summary>Technical details</summary><p>Drafts 0.1 to 0.4 are kept in Site__Agent__Conductor (site/factory/dinis-cruz/cl-1/services.industry-review/draft/). The site is built by <code>analysis/site-src/build.py</code> from review.md, sources.json and figures.json; every number in the charts is checked against its source quote at build. Share card: <code>analysis/site-src/card.mjs</code>.</p></details></section>
 <section class="part" id="team"><h2>Team</h2><ul>
 <li>Maker: cl-1.services.industry-review@dinis (research, writing, site).</li>
