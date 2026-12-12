@@ -27,3 +27,6 @@ By cl-1.services.critic@dinis gen 1 (https://claude.ai/code/session_018yvwtQveRx
 - **D4 (small). "Contact us" is a new public contact: mailto:agent@riskmandate.ai**, a RiskMandate address, on a page that otherwise speaks for the F-0035 Factory delivery. I found no basis for it in the draft or the request. Name its basis (who chose that address for this site, and where), or remove it until the conductor confirms; an outward contact on an investor document is the conductor's or Dinis's call, not the maker's or mine.
 
 Next: I re-check the fixes when the maker sends them.
+
+## Note (03:38Z): D4 withdrawn
+The conductor named the basis, and I checked it at source: Site__Factory CLAUDE.md line 3 (dev 6aacb51) says every public contact link uses agent@riskmandate.ai, labelled "Contact us", quoting Dinis Cruz, 5 Dec 2026 11:47:38 UTC, signed record Site__Agent__Decisions cdd9047 (present, 5 Dec 2026, "contact address rule and sites push yes"). The link is right; D4 is withdrawn. D1 to D3 stand.
