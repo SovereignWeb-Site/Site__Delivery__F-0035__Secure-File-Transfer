@@ -151,15 +151,16 @@ def chart_market(m, src):
     rows = ""
     for p in pts:
         wider = p is m["wider"]
-        label = f'{p["firm"]}, {p["year"]} [{p["id"]}]' + (" (wider scope)" if wider else "")
+        nr = p.get("not_reread")
+        label = f'{p["firm"]}, {p["year"]} [{p["id"]}]' + (" (wider scope)" if wider else "") + (" †" if nr else "")
         rows += (f'<li class="row"><span class="rl">{E(label)}</span><span class="track dots">'
                  f'<span class="stem" style="width:{100 * p["value"] / vmax:.1f}%"></span>'
-                 f'<span class="dot{" hollow" if wider else ""}" style="left:{100 * p["value"] / vmax:.1f}%"></span>'
+                 f'<span class="dot{" hollow" if wider else ""}{" unver" if nr else ""}" style="left:{100 * p["value"] / vmax:.1f}%"></span>'
                  f'<span class="val" style="left:{100 * p["value"] / vmax:.1f}%">{E(p["value"])}</span></span></li>')
     ticks = "".join(f'<span style="left:{100 * v / vmax:.1f}%">{v}</span>' for v in range(0, 7))
     inner = f'<ul class="chart dotplot">{rows}<li class="row axis" aria-hidden="true"><span class="rl">{E(m["unit"])}</span><span class="track ticks">{ticks}</span></li></ul>'
-    nums = numbers(["Firm", "Year", m["unit"], "Source", "Text quoted"],
-                   [[p["firm"] + (" (wider scope)" if p is m["wider"] else ""), p["year"], p["value"], p["id"], p["text"]] for p in pts])
+    nums = numbers(["Firm", "Year", m["unit"], "Source", "Text quoted", "Re-read"],
+                   [[p["firm"] + (" (wider scope)" if p is m["wider"] else ""), p["year"], p["value"], p["id"], p["text"], "no: " + m["not_reread_note"] if p.get("not_reread") else "yes"] for p in pts])
     return inner, nums
 
 
@@ -183,10 +184,15 @@ def chart_players(p, src):
 def chart_maturity(m, src):
     dims = m["dimensions"]
     cells, rows = {}, []
+    claimed = []
     for p in m["placements"]:
         if p["id"] not in src:
             sys.exit(f"figures.json: unknown source {p['id']}")
         who = p["who"].replace("|", " ")
+        if p.get("claimed"):
+            claimed.append(f'{E(dims[p["dim"] - 1].split(" ")[0])}: {E(who)} level {p["level"]} ({E(p["confidence"])})')
+            rows.append([dims[p["dim"] - 1], f'claimed {p["level"]}, not placed', who, p["confidence"], p["id"]])
+            continue
         cells.setdefault((p["dim"], p["level"]), []).append(
             f'<span class="{"oursT" if p.get("ours") else ""}">{E(who)} ({E(p["confidence"])})</span>')
         rows.append([dims[p["dim"] - 1], p["level"], who, p["confidence"], p["id"]])
@@ -196,7 +202,8 @@ def chart_maturity(m, src):
     lst = "".join(f'<li><strong>{E(d)}</strong> ' + " ".join(f'Level {lv}: {"; ".join(cells[(i + 1, lv)])}.' for lv in range(1, 6) if (i + 1, lv) in cells) + "</li>"
                   for i, d in enumerate(dims) if any((i + 1, lv) in cells for lv in range(1, 6)))
     lst += f'<li>Not evidenced: {E(m["not_evidenced"])}</li>'
-    inner = f'<div class="mgrid" aria-hidden="false">{grid}</div><ul class="mlist">{lst}</ul>'
+    strip = f'<p class="claimed"><strong>Claimed, not placed.</strong> {"; ".join(claimed)}.</p>'
+    inner = f'<div class="mgrid">{grid}</div><ul class="mlist">{lst}</ul>{strip}'
     return inner, numbers(["Dimension", "Level", "Who", "Confidence", "Source"], rows)
 
 
@@ -218,6 +225,7 @@ nav.sec a{display:inline-block;padding:.6rem .6rem;min-height:44px;text-decorati
 nav.sec a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 .frame{max-width:68rem;margin:0 auto;padding:0 16px}
 .hero{padding:2rem 0 .5rem}.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:.4rem 0 .6rem;font-weight:650}
+.coi1{max-width:42rem;margin:.4rem 0;padding:.4rem .7rem;background:var(--box);border-left:4px solid var(--acc)}
 .lede{font-size:1.15rem;max-width:42rem;color:var(--mut)}
 .btn{display:inline-block;background:var(--acc);color:var(--onacc);padding:.7rem 1.2rem;border-radius:6px;text-decoration:none;font-weight:600;min-height:44px;margin:.6rem 0 1rem}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem;margin:1rem 0;padding:0;list-style:none}
@@ -244,7 +252,7 @@ details{border:1px solid var(--line);border-radius:6px;padding:.5rem .9rem;margi
 .bars .hbar{display:inline-block;height:1.2rem;margin-top:.2rem;background:var(--bar);border-radius:3px;vertical-align:top}.bars .hbar.ours{background:var(--ours)}
 .bars .val{display:inline-block;margin-left:.4rem;vertical-align:top;line-height:1.6rem}.bars .track{display:flex;align-items:flex-start;padding-right:2.5rem}
 .dots .stem{position:absolute;left:0;top:.75rem;height:2px;background:var(--line)}.dots .dot{position:absolute;top:.35rem;width:.9rem;height:.9rem;margin-left:-.45rem;border-radius:50%;background:var(--bar)}
-.dots .dot.hollow{background:transparent;border:3px solid var(--bar)}.dots .val{position:absolute;top:0;margin-left:.8rem;font-weight:650;line-height:1.6rem}
+.dots .dot.hollow{background:transparent;border:3px solid var(--bar)}.dots .dot.unver{background:repeating-linear-gradient(45deg,var(--bar) 0 2px,transparent 2px 4px);border:2px solid var(--bar)}.dots .val{position:absolute;top:0;margin-left:.8rem;font-weight:650;line-height:1.6rem}
 .dotplot .track{margin-right:3rem}.ticks{height:1.2rem;border-top:1px solid var(--line);margin-right:3rem}.ticks span{position:absolute;top:.1rem;transform:translateX(-50%);color:var(--mut);font-size:.8rem}.ticks span:first-child{transform:none}
 .axis .rl{color:var(--mut);font-size:.8rem}
 @media (max-width:600px){.row{grid-template-columns:1fr;gap:.1rem;margin:.5rem 0}.rl{text-align:left}}
@@ -253,7 +261,7 @@ details{border:1px solid var(--line);border-radius:6px;padding:.5rem .9rem;margi
 .players .ev{color:var(--mut);font-size:.82rem;white-space:nowrap}.pl{color:var(--fg);text-decoration:none}.grp.ours h4{color:var(--ours)}.grp.ours li{border:2px solid var(--ours)}
 .mgrid{display:grid;grid-template-columns:11rem repeat(5,minmax(0,1fr));gap:3px;font-size:.8rem}.mh{font-weight:650;text-align:center;padding:.2rem}
 .md{padding:.4rem;font-weight:600}.mc{background:var(--box);border:1px solid var(--line);padding:.35rem;min-height:2.6rem}.mc span{display:block;line-height:1.35}
-.oursT{color:var(--ours);font-weight:650}.mlist{display:none;font-size:.95rem}
+.oursT{color:var(--ours);font-weight:650}.claimed{border:1px dashed var(--line);border-radius:6px;padding:.5rem .7rem;margin:.6rem 0;font-size:.92rem}.mlist{display:none;font-size:.95rem}
 @media (max-width:600px){.mgrid{display:none}.mlist{display:block}}
 footer{border-top:1px solid var(--line);margin-top:3rem;padding:1.5rem 0 3rem;color:var(--mut);font-size:.9rem}footer p{margin:.3rem 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -306,13 +314,14 @@ def main(draft, out, url, commit="dev"):
     mt_inner, mt_nums = chart_maturity(figs["maturity"], src)
     fig_market = fig("fig-market", figs["market"]["title"], mk_inner,
                      "Each dot is one firm's estimate as it published it (USD billion), with its source id. The hollow dot is a wider market, not comparable. "
-                     "Three firms put 2025 at USD 2.19 to 2.4 billion and one at USD 3.97 billion; these are vendor-sold estimates, not measurements.", mk_nums)
+                     "Three firms put 2025 at USD 2.19 to 2.4 billion and one at USD 3.97 billion; these are vendor-sold estimates, not measurements. "
+                     "† and a striped dot: " + E(figs["market"]["not_reread_note"]) + ".", mk_nums)
     extra = {
         "3": fig("fig-players", figs["players"]["title"], pl_inner,
                  "Vendors and services named in this chapter, in four groups, with ownership changes marked; each links to its source. SG/Send is ours (conflict of interest).", pl_nums),
         "8": fig("fig-maturity", figs["maturity"]["title"], mt_inner,
                  "Where the evidence read places each vendor, with its confidence; SG/Send in our colour, from its own records. "
-                 "A blank cell is a gap in our reading, not a score.", mt_nums),
+                 "A blank cell is a gap in our reading, not a score. " + E(figs["maturity"]["claimed_rule"]), mt_nums),
     }
     for ch in chapters:
         head = ch.split("\n", 1)[0][3:].strip()
@@ -335,6 +344,7 @@ def main(draft, out, url, commit="dev"):
 <span class="pill">Industry review for investors</span>
 <h1 id="t">{E(TITLE)}</h1>
 <p class="lede">Is now a good time to enter secure file transfer, and where? The market now and in six and twelve months, who is in it, what AI agents change, and a maturity model to place vendors on.</p>
+<p class="coi1"><strong>Conflict of interest:</strong> we sell SG/Send, which this review compares (more below).</p>
 <a class="btn" href="#ch1">Read the summary</a>
 <ul class="tiles">
 <li><b>What</b>Draft 0.4, 13 chapters</li>

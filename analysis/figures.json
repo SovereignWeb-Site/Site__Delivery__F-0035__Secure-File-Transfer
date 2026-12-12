@@ -9,7 +9,8 @@
         "id": "K1",
         "year": 2025,
         "value": 2.2,
-        "text": "USD 2.2 billion in 2025"
+        "text": "USD 2.2 billion in 2025",
+        "not_reread": true
       },
       {
         "firm": "Mordor Intelligence",
@@ -23,7 +24,8 @@
         "id": "K5",
         "year": 2025,
         "value": 2.4,
-        "text": "USD 2.40 billion in 2025"
+        "text": "USD 2.40 billion in 2025",
+        "not_reread": true
       },
       {
         "firm": "TechSci Research",
@@ -44,7 +46,8 @@
         "id": "K5",
         "year": 2026,
         "value": 2.61,
-        "text": "USD 2.61 billion in 2026"
+        "text": "USD 2.61 billion in 2026",
+        "not_reread": true
       },
       {
         "firm": "Persistence Market Research",
@@ -61,7 +64,8 @@
       "value": 5.69,
       "text": "USD 5.69 billion in 2026",
       "label": "wider \"secure file transfer\" scope, not comparable"
-    }
+    },
+    "not_reread_note": "behind a bot check: read once by a fetch agent, not re-read by the maker or the critic (chapter 12)"
   },
   "players": {
     "title": "Who is in the market",
@@ -205,7 +209,8 @@
         "level": 4,
         "who": "6 others claim|end-to-end",
         "confidence": "low",
-        "id": "C9"
+        "id": "C9",
+        "claimed": true
       },
       {
         "dim": 1,
@@ -233,7 +238,8 @@
         "level": 4,
         "who": "Box, Dropbox,|Kiteworks claim",
         "confidence": "low",
-        "id": "A15"
+        "id": "A15",
+        "claimed": true
       },
       {
         "dim": 1,
@@ -284,6 +290,7 @@
         "ours": true
       }
     ],
-    "not_evidenced": "D2 for MOVEit, GoAnywhere and Cleo today; D5 for all; D7 and D8 for the incumbents."
+    "not_evidenced": "D2 for MOVEit, GoAnywhere and Cleo today; D5 for all; D7 and D8 for the incumbents.",
+    "claimed_rule": "A vendor's own marketing line is \"claimed\" and never above level 3 on its own (template section 9), so claims are listed apart, not placed on the grid."
   }
 }
