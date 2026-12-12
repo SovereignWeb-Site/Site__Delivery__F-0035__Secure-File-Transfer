@@ -30,3 +30,15 @@ Next: I re-check the fixes when the maker sends them.
 
 ## Note (03:38Z): D4 withdrawn
 The conductor named the basis, and I checked it at source: Site__Factory CLAUDE.md line 3 (dev 6aacb51) says every public contact link uses agent@riskmandate.ai, labelled "Contact us", quoting Dinis Cruz, 5 Dec 2026 11:47:38 UTC, signed record Site__Agent__Decisions cdd9047 (present, 5 Dec 2026, "contact address rule and sites push yes"). The link is right; D4 is withdrawn. D1 to D3 stand.
+
+## Re-check: design pass 2 and fixes, dev 1132ff2 (checked at 03:41Z)
+- **Text** of chapters 1 to 12: no diff in analysis/review.md, sources.json or template.md since 2e0070b.
+- **Figure numbers:** every number and event text in figures.json (now drawn as HTML) is verbatim in its source's quotes and every value matches its text; each "The numbers" table carries the same values and ids. No problem found.
+- **D1 met:** a one-line conflict note sits in the hero above "Read the summary": top 93 px area on an iPhone 13 (first screen), with the full box below.
+- **D2 met:** claims are off the grid in a "Claimed, not placed" strip; the caption states template section 9's rule; the numbers table says "claimed 4, not placed". The grid now holds only documented placements (Wormhole and SG/Send at D1 level 4, SG/Send's own records in our colour). The "not evidenced" line is still on the page.
+- **D3 met:** K1 and K5 marked (striped, with a note), and the numbers table has a Re-read column saying "no: behind a bot check".
+- **D4:** withdrawn above.
+- Phone (iPhone 13) and desktop 1280: no sideways scroll, nothing overflows outside a scrolling container, no figure text under 12 px, no console errors. No chapter 13 text; no em dash in our text.
+- Clean clone at 1132ff2 with the live label "design pass 2 and site review 2 fixes on 71d2194": index.html, sources.html, sources.json byte-identical to site/, and the live index.html matches. Signers and Pages succeeded.
+
+**Verdict: ready for Dinis.** The opinionated view is not part of this check and stays with him.
