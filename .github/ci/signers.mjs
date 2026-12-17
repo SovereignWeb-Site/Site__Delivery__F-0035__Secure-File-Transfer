@@ -23,6 +23,13 @@
 //     commit), never the shared "claude" login, a [bot] or any account GitHub does not call a User. It is listed as
 //     that person's commit, never as the agent's;
 //   - "Owner override: <quote>, <where>" in the message lets a commit through that would otherwise fail; it is listed.
+// A key rotation or retirement (Dinis, 17 Dec 2026, in cl-2.infra's session: "go ahead with the rotation path design"):
+// a commit that changes, renames or deletes an existing site/keys/<name>.json passes only when the key that signed it
+// is (as at the commit's parent) that file's own agent (the outgoing generation hands over to the next), an agent the
+// file names in its "vouchers" list (e.g. the conductor that starts each generation), or an infra agent whose key is
+// in the Factory's team/keys.json. Before this, any agent with a live key could replace any other agent's site key.
+// A new generation cannot publish its own replacement key: that would be a key vouching for itself. Adding a new
+// file is unchanged (an agent publishing its own key, above).
 // A pinned repository (.github/ci/signers-pin.json, {"agents": [...]}, as at the commit's parent, so a commit cannot
 // pin or unpin itself) accepts only commits signed by the keys of the agents it names. A person's verified commit and
 // an owner override no longer pass; without an Agent: trailer only the Factory's App passes. On GitHub several agents
@@ -130,6 +137,8 @@ export const PIN = '.github/ci/signers-pin.json';
 export const isPerson = (p) => !!p?.login && p.type === 'User' && p.login.toLowerCase() !== 'claude' && !/\[bot\]$/i.test(p.login);
 const keyFile = (agent) => `${SITE_KEYS}/${agent.split('@')[0]}.json`;
 const AGENT = /^[a-z0-9]+(?:[.-][a-z0-9]+)*@[a-z0-9.-]+$/i;
+// The infra agents, who may rotate any site key when their key is the Factory's (cl-N.infra, cl-N.factory, factory.x, x.factory).
+export const INFRA = /^(?:cl-\d+\.(?:infra|factory)|factory\.[a-z]|[a-z]\.factory)@/i;
 const live = (k) => k.status !== 'superseded' && k.status !== 'retired';
 // A key's signing fingerprint, worked out from the key itself (sha256 of its public key), never read from the file.
 const fp = (k) => { try { return `sha256:${createHash('sha256').update(createPublicKey(k.bundle?.sign ?? k.public_key?.sign).export({ type: 'spki', format: 'der' })).digest('hex').slice(0, 16)}`; } catch { return null; } };
@@ -183,6 +192,20 @@ export async function checkSigners({ cwd = process.cwd(), before, after, keys, p
     if (changes.length !== 1 || changes[0] !== `A\t${keyFile(agent)}`) return null;
     try { const k = JSON.parse(git('show', `${c}:${keyFile(agent)}`)); return k.agent === agent ? k : null; } catch { return null; }
   };
+  // A rotation or retirement: every existing site/keys/<name>.json this commit changes, renames or deletes must be
+  // signed for by its agent, a voucher it names, or an infra agent with a Factory key (all as at the parent).
+  const keyChangeRefused = (c, principal) => {
+    const touched = lines(git('diff-tree', '--no-commit-id', '--name-status', '-r', c)).map((l) => l.split('\t'))
+      .filter(([st]) => /^[MDR]/.test(st)).map(([, from]) => from).filter((f) => f.startsWith(`${SITE_KEYS}/`) && f.endsWith('.json'));
+    for (const f of touched) {
+      let k = null; try { k = JSON.parse(tryGit('show', `${c}^:${f}`)); } catch { /* not a key at the parent */ }
+      if (!k || !k.agent || !AGENT.test(k.agent) || keyFile(k.agent) !== f) continue;
+      const vouchers = Array.isArray(k.vouchers) ? k.vouchers.filter((a) => typeof a === 'string' && AGENT.test(a)) : [];
+      if (principal === k.agent || vouchers.includes(principal) || (INFRA.test(principal) && factoryFps.has(principal))) continue;
+      return `changes ${f}, ${k.agent}'s key: a key is rotated or retired only by that key, by a voucher its file names (${vouchers.join(', ') || 'none'}), or by an infra agent`;
+    }
+    return null;
+  };
   try {
     const ok = [], people = [], overrides = [], refused = [];
     for (const c of commits) {
@@ -209,6 +232,7 @@ export async function checkSigners({ cwd = process.cwd(), before, after, keys, p
         }
         else if (agents.length !== 1 || agents[0] !== principal) why = `signed by ${principal}, Agent: ${agents.join(', ')}`;
         else if (sessions.length !== 1 || !(sessionOf.get(principal) || new Set()).has(sessions[0])) why = `Claude-Session: missing or not the session published with ${principal}'s key`;
+        else if ((why = keyChangeRefused(c, principal))) { /* refused below unless overridden */ }
         else { ok.push(`${short} ${principal}`); continue; }
       } else {
         const p = await personVerified(c);
@@ -233,6 +257,7 @@ export function summary(r) {
   for (const x of r.people) l.push(`- a person's commit, verified by GitHub: ${x}`);
   for (const x of r.overrides) l.push(`- **override:** ${x}`);
   for (const x of r.refused) l.push(`- **refused:** ${x}`);
+  if (r.refused.some((x) => x.includes('is rotated or retired only by'))) l.push('\nA key rotation: the outgoing generation commits the new key file with its old key, or a voucher its file names (\"vouchers\") or an infra agent commits it; then the new generation signs with the new key.');
   if (r.refused.length) l.push('\nNot deployed. Publish the agent\'s key first (in this repository, alone in its own commit, at site/keys/<name>.json; or in the Factory\'s team/keys.json), or record the owner\'s override in the commit message: "Owner override: <their words>, <where>".');
   return l.join('\n');
 }
